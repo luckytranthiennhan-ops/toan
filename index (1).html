@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toán lớp 4–5</title>
+<meta name="description" content="Toán lớp 4 và lớp 5 theo chương trình GDPT 2018: lý thuyết, bài tập sinh ngẫu nhiên có lời giải, đề thi có chấm điểm. Song ngữ Việt – Anh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 9–11 year olds: friendly, clear, confident
+   IDEA the Vietnamese squared exercise book (vở ô li): blue grid, red margin line, ink-blue writing
+   PICTURE a live problem card on grid paper at the top: the practice tool itself, working
+   COLOUR white paper, ink navy #1e3a8a, margin red #e23b3b, highlighter yellow #ffd43b
+   TYPE Baloo 2 for headings and numbers + Be Vietnam Pro for reading
+   LAYOUT nav band; topic page = theory column + sticky practice card; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16213f,#e7ebf5);--mut:light-dark(#55607a,#9aa6bf);--line:light-dark(#e3e8f2,#263049);--card:light-dark(#f6f8fc,#161d2d);--blue:light-dark(#1e3a8a,#8fb0ff);--red:light-dark(#e23b3b,#ff7a7a);--yel:#ffd43b;--grid:light-dark(#dbe6f7,#1d2740);--ok:light-dark(#15803d,#4ade80);--no:light-dark(#c42b20,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-weight:700}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;line-height:1;color:#fff}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:42px;display:flex;align-items:center;color:#fff}
+.nav a:hover{background:rgba(255,255,255,.14)}.nav a.on{background:#fff;color:#1e3a8a}
+.lang{display:flex;border:2px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:#fff;font-weight:800;padding:8px 13px;cursor:pointer;min-height:40px}
+.lang button.on{background:var(--yel);color:#1e3a8a}
+@media(max-width:760px){.nav{margin-left:0;order:3;width:100%}.lang{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ffd43b"/><path d="M9 18h18M18 9v18" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="27" r="3" fill="#e23b3b"/></svg><span data-i="brand">Toán 4 &amp; 5</span></a>
+<nav class="nav" id="nav"></nav>
+<div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-l="vi">VI</button><button data-l="en">EN</button></div>
+</div></header>
+
+<style>
+.band{padding-block:clamp(22px,4vw,48px)}
+.paper{background-color:light-dark(#fff,#111829);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;position:relative}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:max(10px,3vw);width:2px;background:var(--red);opacity:.55}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px);color:var(--blue);margin-bottom:12px}
+.lead{font-size:18px;color:var(--mut);max-width:58ch;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px}
+.stats b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px;color:var(--red);line-height:1}
+.stats span{font-size:14px;color:var(--mut)}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gc{display:block;text-decoration:none;border-radius:18px;padding:16px 18px;color:#fff;min-height:120px}
+.gc.g4{background:#1e3a8a}.gc.g5{background:#e23b3b}
+.gc b{font-family:"Baloo 2",sans-serif;font-size:38px;line-height:1;display:block}
+.gc span{font-size:14.5px;opacity:.92}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sec-h{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px;color:var(--blue)}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
+</style>
+<main id="app"></main>
+
+<style>
+.pcard{background:var(--bg);border:2px solid var(--blue);border-radius:20px;padding:18px;box-shadow:6px 6px 0 light-dark(#c9d6f0,#1d2740)}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ph h3{font-size:20px;color:var(--blue);margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:8px 12px;cursor:pointer;font-weight:600;font-size:14.5px;min-height:40px}
+.seg button.on{background:var(--blue);color:#fff}
+.tag.x{background:light-dark(#ffe3e3,#3a1515);color:light-dark(#b42318,#ff9b9b)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:light-dark(#fff3bf,#3a3110);color:light-dark(#7a5a00,#ffd43b)}
+.qtext{font-size:19px;line-height:1.55;margin:8px 0 12px}
+.pf{display:block;width:100%;max-width:360px;height:auto;margin:6px 0 12px;background:#fff;border-radius:12px}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ans input{font-size:20px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;width:min(240px,100%);background:var(--bg);font-family:"Baloo 2",sans-serif;min-height:48px}
+.ans input:focus{outline:none;border-color:var(--blue)}
+.fin{display:inline-flex;flex-direction:column;gap:4px;align-items:center}
+.fin input{width:96px;text-align:center}.fin hr{width:100%;border:0;border-top:3px solid var(--ink);margin:0}
+.unit{font-weight:700;color:var(--mut)}
+.btn{border:0;background:var(--red);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.blue{background:var(--blue)}
+.btn:focus-visible,.seg button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.mc:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.mcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.mc{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:17px;font-weight:600;min-height:48px}
+.mc:hover{border-color:var(--blue)}.mc.sel{border-color:var(--blue);background:light-dark(#e8efff,#1a2642)}
+.mc.ok{background:var(--ok);border-color:var(--ok);color:#fff}.mc.no{background:var(--no);border-color:var(--no);color:#fff}
+.fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:16px}
+.fb.ok{background:light-dark(#e6f7ec,#10291b)}.fb.no{background:light-dark(#fde9e7,#2c1412)}
+.fb b.h{font-family:"Baloo 2",sans-serif;font-size:20px;display:block}
+.prow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.streak{margin-left:auto;font-weight:700;color:var(--mut);font-size:15px}
+.streak b{color:var(--red);font-family:"Baloo 2",sans-serif;font-size:20px}
+</style>
+
+<style>
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tc{display:flex;gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);align-items:flex-start}
+.tc:hover{border-color:var(--blue)}
+.tc .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center}
+.tc.rv .n{background:var(--red)}
+.tc b{display:block;line-height:1.3}.tc small{color:var(--mut);font-size:13.5px}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.topic .stick{position:sticky;top:12px}
+@media(max-width:920px){.topic{grid-template-columns:minmax(0,1fr)}.topic .stick{position:static}}
+.jump{display:none;margin:-4px 0 14px}@media(max-width:920px){.jump{display:block}}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:6px}.crumb a{color:var(--mut)}
+.ttl{font-size:clamp(28px,4vw,42px);color:var(--blue);margin-bottom:14px}
+.th h2{font-size:22px;margin:20px 0 6px;color:var(--ink)}
+.th ul{margin:0;padding-left:22px}.th li{margin:5px 0}
+.formula{background:light-dark(#fff8db,#2a2410);border-left:5px solid var(--yel);border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:17px}
+.ex{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:14px}
+.ex b{color:var(--red)}
+.gloss{width:100%;border-collapse:collapse;margin-top:8px;font-size:15.5px}
+.gloss th,.gloss td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.gloss th{color:var(--mut);font-weight:600;font-size:14px}
+.gloss td:last-child{font-weight:700;color:var(--blue)}
+.sheet{margin-top:16px}
+.sheet ol{padding-left:22px}.sheet li{margin:10px 0}
+</style>
+
+<style>
+
+.bank{margin-top:32px;border-top:3px solid var(--blue);padding-top:18px}
+.bh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.bh h2{font-size:26px;color:var(--blue);margin-right:auto}
+.bp{color:var(--mut)}.bp b{color:var(--red);font-family:"Baloo 2",sans-serif;font-size:20px}
+[data-bank]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px;margin-top:12px}
+.bq{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.bq.solved{border-color:var(--ok);background:light-dark(#f3fbf6,#0f1f17)}
+.bn{display:flex;gap:8px;align-items:center}.bn b{font-family:"Baloo 2",sans-serif;font-size:18px;color:var(--blue)}
+.bq .ck{margin-left:auto;color:var(--ok);font-weight:800;font-size:20px}
+.tag.b{background:light-dark(#e6efff,#16223d);color:var(--blue)}
+.pg{display:block;height:7px;background:var(--line);border-radius:7px;margin-top:6px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ok)}
+.exam-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+select{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:46px;font-size:16px}
+.timer{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;color:var(--red)}
+.exq{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.exq .qn{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--blue)}
+.result{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.result .big{font-family:"Baloo 2",sans-serif;font-size:clamp(44px,8vw,64px);font-weight:800;color:var(--red);line-height:1}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+</style>
+
+<footer class="foot"><div class="wrap" data-i="foot"></div></footer>
+
+<script>
+/* Topics: g grade, n chapter number, t:[vi,en], th: theory sections [[hVi,hEn],[[vi,en],...]], f: formulas [[vi,en]], ex: worked example [vi,en], gl: glossary [[vi,en]], gens: generator keys */
+const TOPICS=[
+{id:'4-1',g:4,n:1,t:['Ôn tập và bổ sung','Review and extension'],ext:['x_seq','x_age'],gens:['expr','evenodd','word3'],
+th:[[['Biểu thức có chứa chữ','Expressions with letters'],[['Biểu thức có chứa chữ, ví dụ a + b × c. Thay chữ bằng số rồi tính giá trị.','An expression with letters, e.g. a + b × c. Replace each letter with a number, then evaluate.'],['Thứ tự thực hiện: trong ngoặc trước; nhân, chia trước; cộng, trừ sau; tính từ trái sang phải.','Order of operations: brackets first; then multiplication and division; then addition and subtraction, from left to right.']]],
+[['Số chẵn, số lẻ','Even and odd numbers'],[['Số chẵn có chữ số tận cùng là 0, 2, 4, 6, 8. Số lẻ có chữ số tận cùng là 1, 3, 5, 7, 9.','Even numbers end in 0, 2, 4, 6, 8. Odd numbers end in 1, 3, 5, 7, 9.'],['Hai số chẵn (hoặc hai số lẻ) liên tiếp hơn kém nhau 2 đơn vị.','Two consecutive even (or odd) numbers differ by 2.']]],
+[['Giải bài toán có ba bước tính','Three-step word problems'],[['Đọc kĩ đề, tóm tắt, tìm các bước trung gian, viết câu lời giải và đáp số.','Read carefully, summarise, find the intermediate steps, then write each step and the final answer.']]]],
+f:[['Số các số chẵn (lẻ) từ m đến n = (n − m) : 2 + 1','Count of even (odd) numbers from m to n = (n − m) ÷ 2 + 1']],
+ex:['Với a = 5, b = 3, c = 4: a + b × c = 5 + 3 × 4 = 5 + 12 = 17.','If a = 5, b = 3, c = 4: a + b × c = 5 + 3 × 4 = 5 + 12 = 17.'],
+gl:[['biểu thức','expression'],['giá trị của biểu thức','value of the expression'],['số chẵn','even number'],['số lẻ','odd number'],['bài toán có lời văn','word problem']]},
+
+{id:'4-2',g:4,n:2,t:['Góc và đơn vị đo góc','Angles and angle measurement'],ext:['x_rays','x_clock2'],gens:['angle','clock'],
+th:[[['Đo góc','Measuring angles'],[['Đơn vị đo góc là độ, kí hiệu °. Dùng thước đo góc: đặt tâm thước trùng đỉnh góc, một cạnh trùng vạch 0.','Angles are measured in degrees (°). With a protractor, put its centre on the vertex and line one side up with 0.']]],
+[['Các loại góc','Types of angles'],[['Góc nhọn: bé hơn 90°.','Acute angle: less than 90°.'],['Góc vuông: bằng 90°.','Right angle: exactly 90°.'],['Góc tù: lớn hơn 90° và bé hơn 180°.','Obtuse angle: greater than 90° and less than 180°.'],['Góc bẹt: bằng 180° (hai cạnh nằm trên một đường thẳng).','Straight angle: exactly 180° (both sides form a straight line).']]],
+[['Góc trên mặt đồng hồ','Angles on a clock'],[['Mặt đồng hồ chia 12 khoảng bằng nhau, mỗi khoảng ứng với 360° : 12 = 30°.','A clock face has 12 equal spaces; each space is 360° ÷ 12 = 30°.']]]],
+f:[['Góc giữa hai kim lúc h giờ đúng = h × 30° (nếu h ≤ 6)','Angle between the hands at h o’clock = h × 30° (if h ≤ 6)']],
+ex:['Lúc 3 giờ đúng, kim giờ và kim phút tạo thành góc 3 × 30° = 90° (góc vuông).','At 3 o’clock the hands make 3 × 30° = 90° (a right angle).'],
+gl:[['góc','angle'],['đỉnh','vertex'],['cạnh','side'],['độ','degree'],['thước đo góc','protractor'],['góc nhọn','acute angle'],['góc vuông','right angle'],['góc tù','obtuse angle'],['góc bẹt','straight angle']]},
+
+{id:'4-3',g:4,n:3,t:['Số có nhiều chữ số','Large numbers'],ext:['x_pages','x_count3'],gens:['digitval','round','compose','maxmin'],
+th:[[['Hàng và lớp','Places and periods'],[['Lớp đơn vị: hàng đơn vị, chục, trăm. Lớp nghìn: hàng nghìn, chục nghìn, trăm nghìn. Lớp triệu: hàng triệu, chục triệu, trăm triệu.','Ones period: ones, tens, hundreds. Thousands period: thousands, ten thousands, hundred thousands. Millions period: millions, ten millions, hundred millions.'],['Giá trị của một chữ số phụ thuộc vào hàng của nó: trong 3 528 000, chữ số 5 có giá trị 500 000.','The value of a digit depends on its place: in 3,528,000 the digit 5 is worth 500,000.']]],
+[['So sánh và làm tròn','Comparing and rounding'],[['Số nào có nhiều chữ số hơn thì lớn hơn; nếu bằng nhau thì so sánh từng hàng từ trái sang phải.','The number with more digits is greater; if equal, compare place by place from the left.'],['Làm tròn đến hàng trăm nghìn: xét chữ số hàng chục nghìn; nếu bé hơn 5 thì làm tròn xuống, nếu lớn hơn hoặc bằng 5 thì làm tròn lên.','To round to the nearest hundred thousand, look at the ten-thousands digit: less than 5 → round down; 5 or more → round up.']]]],
+f:[['1 triệu = 1 000 000 = 1 000 nghìn','1 million = 1,000,000 = 1,000 thousand']],
+ex:['Làm tròn 4 372 615 đến hàng trăm nghìn: chữ số hàng chục nghìn là 7 ≥ 5 → 4 400 000.','Round 4,372,615 to the nearest hundred thousand: the ten-thousands digit is 7 ≥ 5 → 4,400,000.'],
+gl:[['hàng','place'],['lớp','period'],['giá trị của chữ số','value of a digit'],['làm tròn','round'],['triệu','million'],['tỉ','billion'],['dãy số tự nhiên','sequence of natural numbers']]},
+
+{id:'4-4',g:4,n:4,t:['Một số đơn vị đo đại lượng','Units of measurement'],ext:['x_weekday','x_birth'],gens:['mass','area4','time4','century'],
+th:[[['Khối lượng','Mass'],[['1 yến = 10 kg; 1 tạ = 10 yến = 100 kg; 1 tấn = 10 tạ = 1 000 kg.','1 yến = 10 kg; 1 tạ = 100 kg; 1 tonne = 1,000 kg (yến and tạ are Vietnamese units).']]],
+[['Diện tích','Area'],[['1 dm² = 100 cm²; 1 m² = 100 dm² = 10 000 cm²; 1 cm² = 100 mm².','1 dm² = 100 cm²; 1 m² = 100 dm² = 10,000 cm²; 1 cm² = 100 mm².'],['Hai đơn vị đo diện tích liền nhau hơn kém nhau 100 lần.','Two neighbouring units of area differ by a factor of 100.']]],
+[['Thời gian','Time'],[['1 phút = 60 giây; 1 giờ = 60 phút; 1 thế kỉ = 100 năm.','1 minute = 60 seconds; 1 hour = 60 minutes; 1 century = 100 years.'],['Năm 1 đến năm 100 là thế kỉ I; năm 2001 đến năm 2100 là thế kỉ XXI.','Years 1–100 are the 1st century; years 2001–2100 are the 21st century.']]],
+[['Số trung bình cộng','Average (mean)'],[['Muốn tìm số trung bình cộng của nhiều số, ta tính tổng các số đó rồi chia cho số các số hạng.','To find the average of several numbers, add them and divide by how many numbers there are.']]]],
+f:[['Thế kỉ của năm N (N không tròn trăm) = phần trăm của N + 1','Century of year N (not a multiple of 100) = hundreds part of N + 1']],
+ex:['3 tấn 25 kg = 3 000 kg + 25 kg = 3 025 kg.','3 tonnes 25 kg = 3,000 kg + 25 kg = 3,025 kg.'],
+gl:[['khối lượng','mass'],['tấn','tonne'],['diện tích','area'],['mét vuông','square metre'],['giây','second'],['thế kỉ','century'],['số trung bình cộng','average (mean)']]},
+
+{id:'4-5',g:4,n:5,t:['Phép cộng và phép trừ','Addition and subtraction'],ext:['x_gauss','x_sumdiff2'],gens:['addsub','smart','sumdiff'],
+th:[[['Tính chất','Properties'],[['Tính chất giao hoán: a + b = b + a.','Commutative property: a + b = b + a.'],['Tính chất kết hợp: (a + b) + c = a + (b + c). Dùng để tính nhanh: nhóm các số có tổng tròn chục, tròn trăm.','Associative property: (a + b) + c = a + (b + c). Group numbers that make round tens or hundreds to add quickly.']]],
+[['Tìm hai số khi biết tổng và hiệu','Finding two numbers from their sum and difference'],[['Số lớn = (Tổng + Hiệu) : 2.','Larger number = (Sum + Difference) ÷ 2.'],['Số bé = (Tổng − Hiệu) : 2.','Smaller number = (Sum − Difference) ÷ 2.']]]],
+f:[['Số lớn = (Tổng + Hiệu) : 2;  Số bé = (Tổng − Hiệu) : 2','Larger = (Sum + Difference) ÷ 2;  Smaller = (Sum − Difference) ÷ 2']],
+ex:['Tổng hai số là 90, hiệu là 20. Số lớn = (90 + 20) : 2 = 55; số bé = 55 − 20 = 35.','Sum 90, difference 20. Larger = (90 + 20) ÷ 2 = 55; smaller = 55 − 20 = 35.'],
+gl:[['phép cộng','addition'],['phép trừ','subtraction'],['tổng','sum'],['hiệu','difference'],['số hạng','addend'],['tính chất giao hoán','commutative property'],['tính chất kết hợp','associative property']]},
+
+{id:'4-6',g:4,n:6,t:['Đường thẳng vuông góc. Đường thẳng song song','Perpendicular and parallel lines'],ext:['x_rectcount','x_perim'],gens:['rect','parperp','square'],
+th:[[['Vuông góc và song song','Perpendicular and parallel'],[['Hai đường thẳng vuông góc tạo thành 4 góc vuông.','Two perpendicular lines form four right angles.'],['Hai đường thẳng song song không bao giờ cắt nhau.','Two parallel lines never meet.'],['Trong hình chữ nhật ABCD: AB song song với DC; AB vuông góc với AD và BC.','In rectangle ABCD: AB is parallel to DC; AB is perpendicular to AD and BC.']]],
+[['Hình bình hành, hình thoi','Parallelogram and rhombus'],[['Hình bình hành có hai cặp cạnh đối diện song song và bằng nhau.','A parallelogram has two pairs of opposite sides that are parallel and equal.'],['Hình thoi có hai cặp cạnh đối diện song song và bốn cạnh bằng nhau.','A rhombus has two pairs of parallel sides and four equal sides.']]],
+[['Chu vi, diện tích','Perimeter and area'],[['Hình chữ nhật: P = (a + b) × 2; S = a × b.','Rectangle: P = (l + w) × 2; A = l × w.'],['Hình vuông: P = a × 4; S = a × a.','Square: P = s × 4; A = s × s.']]]],
+f:[['P hình chữ nhật = (a + b) × 2;  S = a × b','Rectangle: P = (l + w) × 2;  A = l × w'],['P hình vuông = a × 4;  S = a × a','Square: P = s × 4;  A = s × s']],
+ex:['Hình chữ nhật dài 12 cm, rộng 7 cm: P = (12 + 7) × 2 = 38 cm; S = 12 × 7 = 84 cm².','A 12 cm by 7 cm rectangle: P = (12 + 7) × 2 = 38 cm; A = 12 × 7 = 84 cm².'],
+gl:[['vuông góc','perpendicular'],['song song','parallel'],['hình chữ nhật','rectangle'],['hình vuông','square'],['hình bình hành','parallelogram'],['hình thoi','rhombus'],['chu vi','perimeter'],['chiều dài, chiều rộng','length, width']]},
+
+{id:'4-7',g:4,n:7,t:['Ôn tập học kì 1','Term 1 review'],review:['4-1','4-2','4-3','4-4','4-5','4-6']},
+
+{id:'4-8',g:4,n:8,t:['Phép nhân và phép chia','Multiplication and division'],ext:['x_chick','x_trees'],gens:['mul','div','avg','distrib'],
+th:[[['Tính chất phép nhân','Properties of multiplication'],[['Giao hoán: a × b = b × a. Kết hợp: (a × b) × c = a × (b × c).','Commutative: a × b = b × a. Associative: (a × b) × c = a × (b × c).'],['Nhân một số với một tổng: a × (b + c) = a × b + a × c.','Distributive property: a × (b + c) = a × b + a × c.'],['Nhân nhẩm với 10, 100, 1 000: thêm 1, 2, 3 chữ số 0 vào bên phải.','To multiply by 10, 100, 1,000, add 1, 2, 3 zeros on the right.']]],
+[['Phép chia','Division'],[['Số bị chia = Thương × Số chia + Số dư; số dư luôn bé hơn số chia.','Dividend = Quotient × Divisor + Remainder; the remainder is always less than the divisor.']]],
+[['Số trung bình cộng','Average'],[['Trung bình cộng = Tổng các số : Số các số hạng.','Average = Sum of the numbers ÷ How many numbers.']]]],
+f:[['a × b + a × c = a × (b + c)','a × b + a × c = a × (b + c)'],['Trung bình cộng = Tổng : số số hạng','Average = Sum ÷ number of values']],
+ex:['36 × 47 + 36 × 53 = 36 × (47 + 53) = 36 × 100 = 3 600.','36 × 47 + 36 × 53 = 36 × (47 + 53) = 36 × 100 = 3,600.'],
+gl:[['phép nhân','multiplication'],['tích','product'],['thừa số','factor'],['phép chia','division'],['thương','quotient'],['số dư','remainder'],['số bị chia','dividend'],['số chia','divisor']]},
+
+{id:'4-9',g:4,n:9,t:['Làm quen với yếu tố thống kê, xác suất','Statistics and probability'],ext:['x_hand','x_weekday'],gens:['bar','chance'],
+th:[[['Dãy số liệu, biểu đồ cột','Data sets and bar charts'],[['Dãy số liệu là các số được thu thập và ghi lại theo thứ tự.','A data set is a list of numbers collected and recorded in order.'],['Biểu đồ cột: mỗi cột cao tương ứng với một số liệu; đọc tên cột và số ghi trên cột.','Bar chart: each bar’s height shows a value; read the label and the number on each bar.']]],
+[['Khả năng xảy ra','Likelihood'],[['Chắc chắn: luôn xảy ra. Có thể: có lúc xảy ra, có lúc không. Không thể: không bao giờ xảy ra.','Certain: always happens. Possible: may or may not happen. Impossible: never happens.']]]],
+f:[],ex:['Hộp có 3 bi đỏ, 2 bi xanh. Lấy 1 bi: có thể lấy được bi đỏ; không thể lấy được bi vàng.','A box has 3 red and 2 blue marbles. Taking one: it is possible to get red; it is impossible to get yellow.'],
+gl:[['dãy số liệu','data set'],['biểu đồ cột','bar chart'],['chắc chắn','certain'],['có thể','possible'],['không thể','impossible'],['số lần xuất hiện','number of occurrences']]},
+
+{id:'4-10',g:4,n:10,t:['Phân số','Fractions'],ext:['x_fcomp'],gens:['shade','simplify','fcompare','lcd'],
+th:[[['Khái niệm','Concept'],[['Phân số a/b gồm tử số a (viết trên gạch ngang) và mẫu số b (viết dưới, khác 0).','A fraction a/b has a numerator a (on top) and a denominator b (below, not 0).'],['Phép chia số tự nhiên cho số tự nhiên khác 0 có thể viết thành phân số: 3 : 4 = 3/4.','Dividing two whole numbers can be written as a fraction: 3 ÷ 4 = 3/4.']]],
+[['Tính chất cơ bản','Basic property'],[['Nhân (hoặc chia) cả tử và mẫu với cùng một số khác 0 thì được phân số bằng phân số đã cho.','Multiplying (or dividing) the numerator and denominator by the same non-zero number gives an equivalent fraction.'],['Rút gọn: chia cả tử và mẫu cho cùng một số lớn hơn 1, đến khi được phân số tối giản.','Simplify by dividing top and bottom by the same number greater than 1 until it is in simplest form.'],['Quy đồng mẫu số: đưa các phân số về cùng mẫu số (thường chọn mẫu số chung nhỏ nhất).','Common denominator: rewrite fractions with the same denominator (usually the least common denominator).']]],
+[['So sánh phân số','Comparing fractions'],[['Cùng mẫu: tử số lớn hơn thì phân số lớn hơn. Khác mẫu: quy đồng rồi so sánh.','Same denominator: the larger numerator is larger. Different denominators: find a common denominator first.']]]],
+f:[['a/b = (a × m)/(b × m) = (a : n)/(b : n)','a/b = (a × m)/(b × m) = (a ÷ n)/(b ÷ n)']],
+ex:['Rút gọn 18/24: chia cả tử và mẫu cho 6 → 3/4.','Simplify 18/24: divide both by 6 → 3/4.'],
+gl:[['phân số','fraction'],['tử số','numerator'],['mẫu số','denominator'],['rút gọn','simplify'],['phân số tối giản','fraction in simplest form'],['quy đồng mẫu số','find a common denominator'],['mẫu số chung nhỏ nhất','least common denominator'],['phân số bằng nhau','equivalent fractions']]},
+
+{id:'4-11',g:4,n:11,t:['Phép cộng, phép trừ phân số','Adding and subtracting fractions'],ext:['x_tele'],gens:['fadd','fword'],
+th:[[['Cùng mẫu số','Same denominator'],[['Cộng (trừ) hai tử số và giữ nguyên mẫu số.','Add (subtract) the numerators and keep the denominator.']]],
+[['Khác mẫu số','Different denominators'],[['Quy đồng mẫu số rồi cộng (trừ) như phân số cùng mẫu. Kết quả nên rút gọn.','Find a common denominator, then add (subtract). Simplify the answer.']]]],
+f:[['a/b + c/b = (a + c)/b','a/b + c/b = (a + c)/b']],
+ex:['2/3 + 1/4 = 8/12 + 3/12 = 11/12.','2/3 + 1/4 = 8/12 + 3/12 = 11/12.'],
+gl:[['cộng phân số','add fractions'],['trừ phân số','subtract fractions'],['cùng mẫu số','same (like) denominators'],['khác mẫu số','different (unlike) denominators']]},
+
+{id:'4-12',g:4,n:12,t:['Phép nhân, phép chia phân số','Multiplying and dividing fractions'],ext:['x_back'],gens:['fmul','fof','fword2'],
+th:[[['Nhân và chia','Multiply and divide'],[['Nhân: lấy tử nhân tử, mẫu nhân mẫu: a/b × c/d = (a × c)/(b × d).','Multiply: numerator × numerator, denominator × denominator.'],['Chia: nhân với phân số thứ hai đảo ngược: a/b : c/d = a/b × d/c.','Divide: multiply by the reciprocal of the second fraction.']]],
+[['Tìm phân số của một số','Finding a fraction of a number'],[['Muốn tìm a/b của số m, ta lấy m × a/b (hay m : b × a).','To find a/b of m, compute m × a/b (or m ÷ b × a).']]]],
+f:[['a/b × c/d = (a × c)/(b × d);  a/b : c/d = (a × d)/(b × c)','a/b × c/d = (a × c)/(b × d);  a/b ÷ c/d = (a × d)/(b × c)']],
+ex:['2/3 của 24 là 24 × 2/3 = 16.','2/3 of 24 is 24 × 2/3 = 16.'],
+gl:[['nhân phân số','multiply fractions'],['chia phân số','divide fractions'],['phân số đảo ngược','reciprocal'],['phân số của một số','fraction of a number']]},
+
+{id:'4-13',g:4,n:13,t:['Ôn tập cuối năm','End-of-year review'],review:['4-8','4-9','4-10','4-11','4-12','4-3','4-5']},
+
+{id:'5-1',g:5,n:1,t:['Ôn tập và bổ sung','Review and extension'],ext:['x_ageratio','x_chick'],gens:['mixed','sumratio','diffratio','inverse'],
+th:[[['Hỗn số','Mixed numbers'],[['Hỗn số gồm phần nguyên và phần phân số (phần phân số bé hơn 1), ví dụ 2 3/4.','A mixed number has a whole part and a fraction part less than 1, e.g. 2 3/4.'],['Đổi hỗn số ra phân số: tử số = phần nguyên × mẫu số + tử số; mẫu số giữ nguyên.','To convert to an improper fraction: numerator = whole × denominator + numerator; keep the denominator.']]],
+[['Tìm hai số khi biết tổng (hiệu) và tỉ số','Two numbers from a sum (difference) and a ratio'],[['Vẽ sơ đồ: số bé m phần, số lớn n phần.','Draw a bar model: smaller number = m parts, larger = n parts.'],['Tổng – tỉ: giá trị 1 phần = Tổng : (m + n). Hiệu – tỉ: 1 phần = Hiệu : (n − m).','Sum & ratio: one part = Sum ÷ (m + n). Difference & ratio: one part = Difference ÷ (n − m).']]],
+[['Bài toán liên quan đến rút về đơn vị, tỉ lệ','Unit-rate and proportion problems'],[['Nếu một đại lượng gấp lên bao nhiêu lần thì đại lượng kia giảm đi bấy nhiêu lần (tỉ lệ nghịch), hoặc gấp lên bấy nhiêu lần (tỉ lệ thuận).','When one quantity is multiplied, the other is divided (inverse proportion) or multiplied (direct proportion) by the same factor.']]]],
+f:[['a b/c = (a × c + b)/c','a b/c = (a × c + b)/c'],['1 phần = Tổng : (m + n)','One part = Sum ÷ (m + n)']],
+ex:['Tổng 72, tỉ số 3/5: tổng số phần 8; 1 phần = 9; số bé = 27, số lớn = 45.','Sum 72, ratio 3 : 5: 8 parts; one part = 9; smaller = 27, larger = 45.'],
+gl:[['hỗn số','mixed number'],['phần nguyên','whole-number part'],['tỉ số','ratio'],['sơ đồ đoạn thẳng','bar model'],['tỉ lệ thuận','direct proportion'],['tỉ lệ nghịch','inverse proportion']]},
+
+{id:'5-2',g:5,n:2,t:['Số thập phân','Decimals'],ext:['x_comma'],gens:['dfrac','dcompare','dround','dunit'],
+th:[[['Khái niệm','Concept'],[['Phân số thập phân có mẫu số là 10, 100, 1 000…: 7/10 = 0,7; 25/100 = 0,25.','Decimal fractions have denominators 10, 100, 1,000…: 7/10 = 0.7; 25/100 = 0.25.'],['Số thập phân gồm phần nguyên và phần thập phân, ngăn cách bởi dấu phẩy (tiếng Anh dùng dấu chấm).','A decimal has a whole-number part and a decimal part, separated by a decimal point (Vietnamese uses a comma).'],['Hàng sau dấu phẩy: phần mười, phần trăm, phần nghìn.','Places after the point: tenths, hundredths, thousandths.']]],
+[['So sánh, làm tròn','Comparing and rounding'],[['So sánh phần nguyên trước; nếu bằng nhau thì so sánh từng hàng phần mười, phần trăm…','Compare the whole parts first; if equal, compare tenths, then hundredths…'],['Thêm chữ số 0 vào bên phải phần thập phân thì số không đổi: 0,5 = 0,50.','Adding zeros at the end of the decimal part does not change the value: 0.5 = 0.50.'],['Làm tròn đến hàng phần mười: xét chữ số hàng phần trăm (≥ 5 thì làm tròn lên).','To round to the nearest tenth, look at the hundredths digit (5 or more rounds up).']]]],
+f:[['3 m 25 cm = 3,25 m','3 m 25 cm = 3.25 m']],
+ex:['So sánh 4,7 và 4,65: phần nguyên bằng nhau; hàng phần mười 7 > 6 nên 4,7 > 4,65.','Compare 4.7 and 4.65: same whole part; tenths 7 > 6, so 4.7 > 4.65.'],
+gl:[['số thập phân','decimal'],['dấu phẩy (thập phân)','decimal point'],['phần thập phân','decimal part'],['hàng phần mười','tenths place'],['hàng phần trăm','hundredths place'],['phân số thập phân','decimal fraction']]},
+
+{id:'5-3',g:5,n:3,t:['Một số đơn vị đo diện tích','Units of area'],ext:['x_scalearea'],gens:['area5'],
+th:[[['Héc-ta, ki-lô-mét vuông','Hectares and square kilometres'],[['1 ha = 1 hm² = 10 000 m².','1 hectare (ha) = 1 hm² = 10,000 m².'],['1 km² = 100 ha = 1 000 000 m².','1 km² = 100 ha = 1,000,000 m².'],['Hai đơn vị đo diện tích liền nhau hơn kém nhau 100 lần.','Neighbouring area units differ by a factor of 100.']]]],
+f:[['1 km² = 100 ha;  1 ha = 10 000 m²','1 km² = 100 ha;  1 ha = 10,000 m²']],
+ex:['3,5 ha = 3,5 × 10 000 = 35 000 m².','3.5 ha = 3.5 × 10,000 = 35,000 m².'],
+gl:[['héc-ta','hectare'],['ki-lô-mét vuông','square kilometre'],['đơn vị đo diện tích','unit of area']]},
+
+{id:'5-4',g:5,n:4,t:['Các phép tính với số thập phân','Operations with decimals'],ext:['x_s11','x_comma'],gens:['dadd','dmul','ddiv','d10','dx'],
+th:[[['Cộng, trừ','Adding and subtracting'],[['Đặt tính sao cho các dấu phẩy thẳng cột; tính như số tự nhiên; đặt dấu phẩy ở kết quả thẳng cột.','Line up the decimal points, calculate as with whole numbers, and keep the point in line.']]],
+[['Nhân','Multiplying'],[['Nhân như số tự nhiên, rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy.','Multiply as whole numbers, then count the total decimal places of both factors to place the point.'],['Nhân với 10, 100, 1 000: chuyển dấu phẩy sang phải 1, 2, 3 chữ số. Nhân với 0,1; 0,01: chuyển sang trái.','× 10, 100, 1,000: move the point 1, 2, 3 places right. × 0.1, 0.01: move it left.']]],
+[['Chia','Dividing'],[['Chia số thập phân cho số tự nhiên: chia như số tự nhiên, khi hạ chữ số đầu của phần thập phân thì đặt dấu phẩy ở thương.','Decimal ÷ whole number: divide as usual and put the point in the quotient when you bring down the first decimal digit.'],['Chia cho số thập phân: chuyển dấu phẩy của số chia sang phải cho thành số tự nhiên, số bị chia cũng chuyển bấy nhiêu chữ số.','Dividing by a decimal: move the divisor’s point right to make it whole, and move the dividend’s point the same number of places.']]]],
+f:[['a × 0,1 = a : 10','a × 0.1 = a ÷ 10']],
+ex:['2,5 × 1,4: 25 × 14 = 350; có 2 chữ số thập phân → 3,50 = 3,5.','2.5 × 1.4: 25 × 14 = 350; 2 decimal places → 3.50 = 3.5.'],
+gl:[['đặt tính','set out the calculation (column method)'],['thẳng cột','lined up in columns'],['chữ số thập phân','decimal place']]},
+
+{id:'5-5',g:5,n:5,t:['Một số hình phẳng','Plane shapes'],ext:['x_ring'],gens:['tri','trap','circle','compo'],
+th:[[['Hình tam giác','Triangles'],[['Diện tích tam giác bằng độ dài đáy nhân với chiều cao (cùng đơn vị đo) rồi chia cho 2.','Area of a triangle = base × height ÷ 2 (same units).']]],
+[['Hình thang','Trapezoids'],[['Hình thang có một cặp cạnh đối diện song song (hai đáy).','A trapezoid has one pair of parallel sides (the bases).'],['S = (a + b) × h : 2.','A = (a + b) × h ÷ 2.']]],
+[['Hình tròn','Circles'],[['Đường kính d = 2 × bán kính r.','Diameter d = 2 × radius r.'],['Chu vi C = d × 3,14 = r × 2 × 3,14.','Circumference C = d × 3.14 = r × 2 × 3.14.'],['Diện tích S = r × r × 3,14.','Area A = r × r × 3.14.']]]],
+f:[['S tam giác = a × h : 2','Triangle: A = b × h ÷ 2'],['S hình thang = (a + b) × h : 2','Trapezoid: A = (a + b) × h ÷ 2'],['C = d × 3,14;  S = r × r × 3,14','C = d × 3.14;  A = r × r × 3.14']],
+ex:['Hình tròn bán kính 5 cm: C = 5 × 2 × 3,14 = 31,4 cm; S = 5 × 5 × 3,14 = 78,5 cm².','Circle, radius 5 cm: C = 5 × 2 × 3.14 = 31.4 cm; A = 5 × 5 × 3.14 = 78.5 cm².'],
+gl:[['hình tam giác','triangle'],['đáy','base'],['chiều cao','height'],['hình thang','trapezoid (UK: trapezium)'],['hình tròn','circle'],['bán kính','radius'],['đường kính','diameter'],['chu vi hình tròn','circumference']]},
+
+{id:'5-6',g:5,n:6,t:['Ôn tập học kì 1','Term 1 review'],review:['5-1','5-2','5-3','5-4','5-5']},
+
+{id:'5-7',g:5,n:7,t:['Tỉ số và các bài toán liên quan','Ratios, percentages and scale'],ext:['x_pct2'],gens:['pct','pctof','pctfind','scale','discount'],
+th:[[['Tỉ số phần trăm','Percentages'],[['Tỉ số phần trăm của a và b: a : b × 100 (viết thêm kí hiệu %).','Percentage of a out of b: a ÷ b × 100 (add the % sign).'],['Tìm x% của số m: m × x : 100.','x% of m: m × x ÷ 100.'],['Tìm một số khi biết x% của nó là p: p : x × 100.','Find a number when x% of it is p: p ÷ x × 100.']]],
+[['Tỉ lệ bản đồ','Map scale'],[['Tỉ lệ 1 : 1 000 cho biết 1 cm trên bản đồ ứng với 1 000 cm ngoài thực tế.','A scale of 1 : 1,000 means 1 cm on the map stands for 1,000 cm in real life.']]]],
+f:[['a là bao nhiêu % của b: a : b × 100','a as a percentage of b: a ÷ b × 100'],['x% của m = m × x : 100','x% of m = m × x ÷ 100']],
+ex:['Lớp có 40 bạn, 18 bạn nữ. Tỉ số % số bạn nữ: 18 : 40 × 100 = 45%.','A class of 40 has 18 girls. Girls: 18 ÷ 40 × 100 = 45%.'],
+gl:[['tỉ số phần trăm','percentage'],['phần trăm','percent'],['tỉ lệ bản đồ','map scale'],['giảm giá','discount'],['tiền lãi','interest / profit']]},
+
+{id:'5-8',g:5,n:8,t:['Thể tích. Đơn vị đo thể tích','Volume and units of volume'],ext:['x_crate'],gens:['vol'],
+th:[[['Đơn vị đo thể tích','Units of volume'],[['1 dm³ = 1 000 cm³; 1 m³ = 1 000 dm³ = 1 000 000 cm³.','1 dm³ = 1,000 cm³; 1 m³ = 1,000 dm³ = 1,000,000 cm³.'],['Hai đơn vị đo thể tích liền nhau hơn kém nhau 1 000 lần.','Neighbouring volume units differ by a factor of 1,000.'],['1 dm³ = 1 lít.','1 dm³ = 1 litre.']]]],
+f:[['1 m³ = 1 000 dm³;  1 dm³ = 1 000 cm³ = 1 lít','1 m³ = 1,000 dm³;  1 dm³ = 1,000 cm³ = 1 litre']],
+ex:['2,5 m³ = 2,5 × 1 000 = 2 500 dm³.','2.5 m³ = 2.5 × 1,000 = 2,500 dm³.'],
+gl:[['thể tích','volume'],['xăng-ti-mét khối','cubic centimetre'],['đề-xi-mét khối','cubic decimetre'],['mét khối','cubic metre'],['lít','litre']]},
+
+{id:'5-9',g:5,n:9,t:['Diện tích và thể tích của một số hình khối','Surface area and volume of solids'],ext:['x_paint','x_crate'],gens:['box','cube','tank'],
+th:[[['Hình hộp chữ nhật','Rectangular prism (cuboid)'],[['Diện tích xung quanh: Sxq = (a + b) × 2 × c.','Lateral surface area = (l + w) × 2 × h.'],['Diện tích toàn phần: Stp = Sxq + 2 × a × b.','Total surface area = lateral area + 2 × l × w.'],['Thể tích: V = a × b × c.','Volume = l × w × h.']]],
+[['Hình lập phương','Cube'],[['Sxq = a × a × 4; Stp = a × a × 6; V = a × a × a.','Lateral area = s × s × 4; total = s × s × 6; volume = s × s × s.']]]],
+f:[['Hộp chữ nhật: V = a × b × c','Cuboid: V = l × w × h'],['Lập phương: V = a × a × a;  Stp = a × a × 6','Cube: V = s × s × s;  total area = s × s × 6']],
+ex:['Bể dài 2 m, rộng 1,5 m, cao 1 m: V = 2 × 1,5 × 1 = 3 m³ = 3 000 lít.','A tank 2 m × 1.5 m × 1 m: V = 3 m³ = 3,000 litres.'],
+gl:[['hình hộp chữ nhật','rectangular prism (cuboid)'],['hình lập phương','cube'],['diện tích xung quanh','lateral surface area'],['diện tích toàn phần','total surface area'],['mặt','face'],['cạnh','edge']]},
+
+{id:'5-10',g:5,n:10,t:['Số đo thời gian. Vận tốc. Chuyển động đều','Time, speed and uniform motion'],ext:['x_boat','x_train'],gens:['tadd','svt','meet'],
+th:[[['Số đo thời gian','Measuring time'],[['1 giờ = 60 phút; 1 ngày = 24 giờ; 1 năm = 12 tháng.','1 hour = 60 minutes; 1 day = 24 hours; 1 year = 12 months.'],['Cộng số đo thời gian: cộng từng loại đơn vị; nếu số phút ≥ 60 thì đổi ra giờ.','To add times, add each unit; if minutes reach 60 or more, convert to hours.']]],
+[['Vận tốc, quãng đường, thời gian','Speed, distance and time'],[['v = s : t;  s = v × t;  t = s : v.','speed = distance ÷ time; distance = speed × time; time = distance ÷ speed.']]],
+[['Hai chuyển động (nâng cao)','Two moving objects (advanced)'],[['Ngược chiều gặp nhau: thời gian gặp nhau = quãng đường : (v1 + v2).','Towards each other: meeting time = distance ÷ (v1 + v2).'],['Cùng chiều đuổi kịp: thời gian = khoảng cách : (v1 − v2).','Same direction catching up: time = gap ÷ (v1 − v2).']]]],
+f:[['s = v × t;  v = s : t;  t = s : v','d = s × t;  s = d ÷ t;  t = d ÷ s']],
+ex:['Ô tô đi 135 km trong 2,5 giờ: v = 135 : 2,5 = 54 km/giờ.','A car travels 135 km in 2.5 hours: speed = 135 ÷ 2.5 = 54 km/h.'],
+gl:[['vận tốc','speed'],['quãng đường','distance'],['thời gian','time'],['chuyển động đều','uniform motion'],['km/giờ','km/h (kilometres per hour)'],['gặp nhau','meet'],['đuổi kịp','catch up']]},
+
+{id:'5-11',g:5,n:11,t:['Một số yếu tố thống kê và xác suất','Statistics and probability'],ext:['x_dice','x_avg2'],gens:['pie','freq'],
+th:[[['Biểu đồ hình quạt tròn','Pie charts'],[['Cả hình tròn biểu thị 100%. Mỗi hình quạt biểu thị một phần trăm của tổng.','The whole circle is 100%. Each sector shows a percentage of the total.'],['Số lượng của một nhóm = Tổng × phần trăm : 100.','Amount in a group = Total × percent ÷ 100.']]],
+[['Tỉ số số lần lặp lại','Relative frequency'],[['Tỉ số số lần xuất hiện của một sự kiện so với tổng số lần thực hiện, ví dụ 12/20.','The number of times an event happens compared with the total number of trials, e.g. 12/20.']]]],
+f:[['Số lượng = Tổng × p : 100','Amount = Total × p ÷ 100']],
+ex:['Lớp 40 bạn, 25% thích bóng đá: 40 × 25 : 100 = 10 bạn.','A class of 40, 25% like football: 40 × 25 ÷ 100 = 10 pupils.'],
+gl:[['biểu đồ hình quạt tròn','pie chart'],['hình quạt','sector'],['tỉ số số lần lặp lại','relative frequency'],['tung đồng xu','toss a coin'],['mặt sấp, mặt ngửa','tails, heads']]},
+
+{id:'5-12',g:5,n:12,t:['Ôn tập cuối năm','End-of-year review'],review:['5-7','5-8','5-9','5-10','5-11','5-4','5-5']}
+];
+
+/* Problem generators. Each: (r, lv, T, N, FR) => {q, k, a, u, ch, ci, simp, sol, fig}
+   r: seeded random; lv: 1 basic, 2 advanced; T(vi,en): pick language; N: format number; FR(n,d): fraction html */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const rd=(x,p)=>{const m=10**(p||6);return Math.round(x*m)/m};
+const simp=(n,d)=>{const g=gcd(n,d);return [n/g,d/g]};
+const ROM=n=>{const v=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [a,b] of v)while(n>=a){s+=b;n-=a}return s};
+const svgAngle=d=>{const a=d*Math.PI/180,x=150+110*Math.cos(a),y=150-110*Math.sin(a);return `<svg viewBox="0 0 300 170" class="pf" role="img" aria-label="angle"><line x1="150" y1="150" x2="270" y2="150" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="150" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/><path d="M180,150 A30,30 0 ${d>180?1:0} 0 ${(150+30*Math.cos(a)).toFixed(1)},${(150-30*Math.sin(a)).toFixed(1)}" fill="none" stroke="#e23b3b" stroke-width="3"/><circle cx="150" cy="150" r="5" fill="#e23b3b"/></svg>`};
+const svgClock=h=>{let t='';for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;t+=`<text x="${(100+70*Math.cos(a)).toFixed(1)}" y="${(106+70*Math.sin(a)).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">${i}</text>`}const ha=((h%12)*30-90)*Math.PI/180;return `<svg viewBox="0 0 200 200" class="pf" style="max-width:200px" role="img" aria-label="clock"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1e3a8a" stroke-width="5"/>${t}<line x1="100" y1="100" x2="${(100+48*Math.cos(ha)).toFixed(1)}" y2="${(100+48*Math.sin(ha)).toFixed(1)}" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="100" x2="100" y2="28" stroke="#e23b3b" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#1e3a8a"/></svg>`};
+const svgBars=(lab,val,unit)=>{const mx=Math.max(...val),W=60+lab.length*90;return `<svg viewBox="0 0 ${W} 260" class="pf" role="img" aria-label="bar chart"><line x1="50" y1="220" x2="${W-10}" y2="220" stroke="#1e3a8a" stroke-width="2"/>${lab.map((l,i)=>{const h=val[i]/mx*170,x=70+i*90;return `<rect x="${x}" y="${(220-h).toFixed(1)}" width="56" height="${h.toFixed(1)}" rx="4" fill="${['#3b82f6','#e23b3b','#f59e0b','#10b981','#8b5cf6'][i%5]}"/><text x="${x+28}" y="${(212-h).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">${val[i]}</text><text x="${x+28}" y="244" text-anchor="middle" font-size="15" fill="#1e293b">${l}</text>`}).join('')}<text x="12" y="20" font-size="14" fill="#475569">${unit}</text></svg>`};
+const svgShade=(n,d,rows)=>{rows=rows||1;const c=d/rows,w=Math.min(60,320/c);let s='';for(let i=0;i<d;i++){const x=10+(i%c)*w,y=10+Math.floor(i/c)*w;s+=`<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${i<n?'#f59e0b':'#fff'}" stroke="#1e3a8a" stroke-width="2"/>`}return `<svg viewBox="0 0 ${20+c*w} ${20+rows*w}" class="pf" style="max-width:${Math.min(420,20+c*w+40)}px" role="img" aria-label="shaded parts">${s}</svg>`};
+const svgPie=(lab,p)=>{let a0=-Math.PI/2,s='';const col=['#3b82f6','#e23b3b','#f59e0b','#10b981','#8b5cf6'];p.forEach((v,i)=>{const a1=a0+v/100*2*Math.PI,lg=v>50?1:0;s+=`<path d="M110,110 L${(110+95*Math.cos(a0)).toFixed(1)},${(110+95*Math.sin(a0)).toFixed(1)} A95,95 0 ${lg} 1 ${(110+95*Math.cos(a1)).toFixed(1)},${(110+95*Math.sin(a1)).toFixed(1)}Z" fill="${col[i]}" stroke="#fff" stroke-width="2"/>`;const m=(a0+a1)/2;s+=`<text x="${(110+62*Math.cos(m)).toFixed(1)}" y="${(116+62*Math.sin(m)).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${v}%</text>`;a0=a1});return `<svg viewBox="0 0 400 220" class="pf" role="img" aria-label="pie chart">${s}${lab.map((l,i)=>`<rect x="230" y="${30+i*34}" width="20" height="20" rx="4" fill="${col[i]}"/><text x="258" y="${46+i*34}" font-size="16" fill="#1e293b">${l}</text>`).join('')}</svg>`};
+const svgRect=(a,b,u,lab)=>`<svg viewBox="0 0 320 200" class="pf" style="max-width:320px" role="img" aria-label="rectangle"><rect x="50" y="30" width="220" height="120" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>${lab?`<text x="40" y="28" font-size="16" font-weight="700" fill="#1e3a8a">A</text><text x="274" y="28" font-size="16" font-weight="700" fill="#1e3a8a">B</text><text x="274" y="168" font-size="16" font-weight="700" fill="#1e3a8a">C</text><text x="36" y="168" font-size="16" font-weight="700" fill="#1e3a8a">D</text>`:`<text x="160" y="176" text-anchor="middle" font-size="16" fill="#1e293b">${a} ${u}</text><text x="282" y="96" font-size="16" fill="#1e293b">${b} ${u}</text>`}</svg>`;
+
+const G={
+/* ---------- LỚP 4 ---------- */
+expr:(r,lv,T,N)=>{if(lv<2){const a=r.i(10,99),b=r.i(2,9),c=r.i(10,60);return {q:T(`Tính giá trị của biểu thức <b>a + b × c</b> với a = ${a}, b = ${b}, c = ${c}.`,`Evaluate <b>a + b × c</b> when a = ${a}, b = ${b}, c = ${c}.`),k:'num',a:a+b*c,sol:T(`Nhân trước, cộng sau: ${a} + ${b} × ${c} = ${a} + ${b*c} = <b>${N(a+b*c)}</b>.`,`Multiply first, then add: ${a} + ${b} × ${c} = ${a} + ${b*c} = <b>${N(a+b*c)}</b>.`)}}
+ const a=r.i(20,90),b=r.i(10,60),c=r.i(3,9),d=r.i(10,99);const v=(a+b)*c-d;return {q:T(`Tính giá trị của biểu thức <b>(m + n) × p − q</b> với m = ${a}, n = ${b}, p = ${c}, q = ${d}.`,`Evaluate <b>(m + n) × p − q</b> when m = ${a}, n = ${b}, p = ${c}, q = ${d}.`),k:'num',a:v,sol:T(`Trong ngoặc trước: ${a} + ${b} = ${a+b}; nhân: ${a+b} × ${c} = ${(a+b)*c}; trừ: ${(a+b)*c} − ${d} = <b>${N(v)}</b>.`,`Brackets first: ${a} + ${b} = ${a+b}; multiply: ${a+b} × ${c} = ${(a+b)*c}; subtract: ${(a+b)*c} − ${d} = <b>${N(v)}</b>.`)}},
+evenodd:(r,lv,T,N)=>{const ev=r.i(0,1)===0;let m=r.i(10,60),n=r.i(m+20,m+120);if(lv>1){m=r.i(100,400);n=r.i(m+200,m+900)}
+ const f=ev?(x=>x%2===0):(x=>x%2===1);let a=m;while(!f(a))a++;let b=n;while(!f(b))b--;const c=(b-a)/2+1;
+ return {q:T(`Có bao nhiêu số <b>${ev?'chẵn':'lẻ'}</b> từ ${N(m)} đến ${N(n)}?`,`How many <b>${ev?'even':'odd'}</b> numbers are there from ${N(m)} to ${N(n)}?`),k:'num',a:c,sol:T(`Số ${ev?'chẵn':'lẻ'} đầu tiên là ${N(a)}, cuối cùng là ${N(b)}. Hai số ${ev?'chẵn':'lẻ'} liên tiếp hơn kém nhau 2. Số các số: (${N(b)} − ${N(a)}) : 2 + 1 = <b>${c}</b>.`,`The first ${ev?'even':'odd'} number is ${N(a)}, the last is ${N(b)}. They go up by 2. Count: (${N(b)} − ${N(a)}) ÷ 2 + 1 = <b>${c}</b>.`)}},
+word3:(r,lv,T,N)=>{const x=r.i(300,900),y=r.i(40,90),k=lv>1?3:2;const z=x-y-k*y;if(z<=0)return G.word3(r,lv,T,N);
+ return {q:T(`Một cửa hàng có ${N(x)} kg gạo. Buổi sáng bán được ${y} kg, buổi chiều bán được gấp ${k} lần buổi sáng. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?`,`A shop has ${N(x)} kg of rice. It sells ${y} kg in the morning and ${k} times as much in the afternoon. How many kilograms of rice are left?`),k:'num',a:z,u:'kg',sol:T(`Buổi chiều bán: ${y} × ${k} = ${k*y} (kg). Cả ngày bán: ${y} + ${k*y} = ${y+k*y} (kg). Còn lại: ${N(x)} − ${y+k*y} = <b>${N(z)} kg</b>.`,`Afternoon: ${y} × ${k} = ${k*y} kg. Whole day: ${y} + ${k*y} = ${y+k*y} kg. Left: ${N(x)} − ${y+k*y} = <b>${N(z)} kg</b>.`)}},
+angle:(r,lv,T,N)=>{const t=r.i(0,3);const d=[r.i(25,80),90,r.i(100,165),180][t];const ch=T('nhọn|vuông|tù|bẹt','acute|right|obtuse|straight').split('|');const lab=ch.map(c=>T('Góc '+c,c[0].toUpperCase()+c.slice(1)+' angle'));
+ if(lv>1&&t!==1&&t!==3)return {q:T(`Một góc có số đo ${d}°. Góc đó lớn hơn hay bé hơn góc vuông bao nhiêu độ?`,`An angle measures ${d}°. By how many degrees does it differ from a right angle?`),k:'num',a:Math.abs(d-90),u:'°',fig:svgAngle(d),sol:T(`Góc vuông bằng 90°. |${d}° − 90°| = <b>${Math.abs(d-90)}°</b> (đây là góc ${ch[t]}).`,`A right angle is 90°. The difference is <b>${Math.abs(d-90)}°</b> (this is an ${ch[t]} angle).`)};
+ return {q:T('Góc dưới đây là góc gì?','What type of angle is shown?'),k:'mc',ch:lab,ci:t,fig:svgAngle(d),sol:T(`Góc có số đo khoảng ${d}°. ${['Bé hơn 90° nên là góc nhọn.','Bằng 90° nên là góc vuông.','Lớn hơn 90° và bé hơn 180° nên là góc tù.','Bằng 180° nên là góc bẹt.'][t]}`,`The angle is about ${d}°. ${['Less than 90°, so it is acute.','Exactly 90°, so it is a right angle.','Between 90° and 180°, so it is obtuse.','Exactly 180°, so it is a straight angle.'][t]}`)}},
+clock:(r,lv,T,N)=>{const h=lv>1?r.i(7,11):r.i(1,6);const d=h<=6?h*30:360-h*30;
+ return {q:T(`Lúc ${h} giờ đúng, kim giờ và kim phút tạo thành góc bao nhiêu độ? (lấy góc bé hơn)`,`At ${h} o’clock, what is the angle between the hour hand and the minute hand? (the smaller angle)`),k:'num',a:d,u:'°',fig:svgClock(h),sol:T(`Mỗi khoảng giữa hai số liền nhau là 30°. ${h<=6?`Từ 12 đến ${h} có ${h} khoảng: ${h} × 30° = <b>${d}°</b>.`:`Từ ${h} đến 12 có ${12-h} khoảng: ${12-h} × 30° = <b>${d}°</b>.`}`,`Each space between two numbers is 30°. ${h<=6?`From 12 to ${h} there are ${h} spaces: ${h} × 30° = <b>${d}°</b>.`:`From ${h} to 12 there are ${12-h} spaces: ${12-h} × 30° = <b>${d}°</b>.`}`)}},
+digitval:(r,lv,T,N)=>{const len=lv>1?r.i(8,9):r.i(6,7);let s=String(r.i(1,9));for(let i=1;i<len;i++)s+=r.i(0,9);let pos=r.i(1,len-1);while(s[len-1-pos]==='0'){pos=r.i(1,len-1);if(!/[1-9]/.test(s.slice(0,len-1)))break}const dg=+s[len-1-pos];const v=dg*10**pos;
+ const names=T('đơn vị|chục|trăm|nghìn|chục nghìn|trăm nghìn|triệu|chục triệu|trăm triệu','ones|tens|hundreds|thousands|ten thousands|hundred thousands|millions|ten millions|hundred millions').split('|');
+ return {q:T(`Trong số <b>${N(+s)}</b>, chữ số ${dg} ở hàng ${names[pos]} có giá trị là bao nhiêu?`,`In <b>${N(+s)}</b>, what is the value of the digit ${dg} in the ${names[pos]} place?`),k:'num',a:v,sol:T(`Chữ số ${dg} ở hàng ${names[pos]} nên có giá trị ${dg} × ${N(10**pos)} = <b>${N(v)}</b>.`,`The digit ${dg} is in the ${names[pos]} place, so its value is ${dg} × ${N(10**pos)} = <b>${N(v)}</b>.`)}},
+round:(r,lv,T,N)=>{const x=r.i(1000000,9999999);const p=lv>1?r.p([4,6]):5;const u=10**p;const v=Math.round(x/u)*u;const nm=T({4:'chục nghìn',5:'trăm nghìn',6:'triệu'}[p],{4:'ten thousand',5:'hundred thousand',6:'million'}[p]);const nx=Math.floor(x/10**(p-1))%10;
+ return {q:T(`Làm tròn số <b>${N(x)}</b> đến hàng ${nm}.`,`Round <b>${N(x)}</b> to the nearest ${nm}.`),k:'num',a:v,sol:T(`Xét chữ số ngay bên phải hàng ${nm} là ${nx} ${nx>=5?'≥ 5 nên làm tròn lên':'< 5 nên làm tròn xuống'}: <b>${N(v)}</b>.`,`Look at the next digit to the right: ${nx} ${nx>=5?'≥ 5, so round up':'< 5, so round down'}: <b>${N(v)}</b>.`)}},
+compose:(r,lv,T,N)=>{const a=r.i(1,9),b=r.i(0,9),c=r.i(1,9),d=r.i(1,9);const v=a*1e6+b*1e5+c*1e3+d*10;
+ return {q:T(`Viết số gồm: ${a} triệu, ${b} trăm nghìn, ${c} nghìn và ${d} chục.`,`Write the number made of ${a} millions, ${b} hundred thousands, ${c} thousands and ${d} tens.`),k:'num',a:v,sol:T(`${N(a*1e6)} + ${N(b*1e5)} + ${N(c*1e3)} + ${d*10} = <b>${N(v)}</b>.`,`${N(a*1e6)} + ${N(b*1e5)} + ${N(c*1e3)} + ${d*10} = <b>${N(v)}</b>.`)}},
+maxmin:(r,lv,T,N)=>{const ds=r.sh([0,1,2,3,4,5,6,7,8,9]).slice(0,5);if(!ds.includes(0)&&lv>1)ds[r.i(0,4)]=0;const big=r.i(0,1)===0;const so=[...ds].sort((a,b)=>big?b-a:a-b);if(!big&&so[0]===0){const k=so.findIndex(x=>x>0);[so[0],so[k]]=[so[k],so[0]]}const v=+so.join('');
+ return {q:T(`Từ các chữ số ${ds.join(', ')}, hãy viết số <b>${big?'lớn nhất':'bé nhất'}</b> có năm chữ số khác nhau.`,`Using the digits ${ds.join(', ')}, write the <b>${big?'greatest':'smallest'}</b> five-digit number with all different digits.`),k:'num',a:v,sol:T(`${big?'Xếp các chữ số từ lớn đến bé':'Xếp từ bé đến lớn, nhưng chữ số 0 không đứng đầu'}: <b>${N(v)}</b>.`,`${big?'Arrange the digits from greatest to smallest':'Arrange from smallest to greatest, but 0 cannot be first'}: <b>${N(v)}</b>.`)}},
+mass:(r,lv,T,N)=>{const t=lv>1?r.i(2,3):r.i(0,1);
+ if(t===0){const a=r.i(2,9),b=r.i(1,9);return {q:T(`${a} tạ ${b} yến = ? kg`,`${a} tạ ${b} yến = ? kg (1 tạ = 100 kg, 1 yến = 10 kg)`),k:'num',a:a*100+b*10,u:'kg',sol:T(`${a} tạ = ${a*100} kg; ${b} yến = ${b*10} kg. Tổng: <b>${a*100+b*10} kg</b>.`,`${a} tạ = ${a*100} kg; ${b} yến = ${b*10} kg. Total: <b>${a*100+b*10} kg</b>.`)}}
+ if(t===1){const a=r.i(2,15),b=r.i(5,95);return {q:T(`${a} tấn ${b} kg = ? kg`,`${a} tonnes ${b} kg = ? kg`),k:'num',a:a*1000+b,u:'kg',sol:T(`${a} tấn = ${N(a*1000)} kg; ${N(a*1000)} + ${b} = <b>${N(a*1000+b)} kg</b>.`,`${a} t = ${N(a*1000)} kg; ${N(a*1000)} + ${b} = <b>${N(a*1000+b)} kg</b>.`)}}
+ if(t===2){const a=r.i(2,9)*1000+r.i(1,9)*100;return {q:T(`${N(a)} kg = ? tạ`,`${N(a)} kg = ? tạ (1 tạ = 100 kg)`),k:'num',a:a/100,u:T('tạ','tạ'),sol:T(`1 tạ = 100 kg nên ${N(a)} : 100 = <b>${N(a/100)} tạ</b>.`,`1 tạ = 100 kg, so ${N(a)} ÷ 100 = <b>${N(a/100)} tạ</b>.`)}}
+ const a=r.i(2,6),b=r.i(2,9),c=r.i(100,900);const v=a*1000+b*100-c;return {q:T(`Một xe chở ${a} tấn ${b} tạ hàng, đã dỡ xuống ${c} kg. Xe còn bao nhiêu ki-lô-gam hàng?`,`A truck carries ${a} tonnes ${b} tạ of goods (1 tạ = 100 kg) and unloads ${c} kg. How many kilograms are left?`),k:'num',a:v,u:'kg',sol:T(`${a} tấn ${b} tạ = ${N(a*1000+b*100)} kg. Còn: ${N(a*1000+b*100)} − ${c} = <b>${N(v)} kg</b>.`,`${a} t ${b} tạ = ${N(a*1000+b*100)} kg. Left: ${N(a*1000+b*100)} − ${c} = <b>${N(v)} kg</b>.`)}},
+area4:(r,lv,T,N)=>{const t=lv>1?r.i(1,2):r.i(0,1);
+ if(t===0){const a=r.i(2,40);return {q:`${a} m² = ? dm²`,k:'num',a:a*100,u:'dm²',sol:T(`1 m² = 100 dm² nên ${a} m² = <b>${N(a*100)} dm²</b>.`,`1 m² = 100 dm², so ${a} m² = <b>${N(a*100)} dm²</b>.`)}}
+ if(t===1){const a=r.i(2,30),b=r.i(5,95);return {q:`${a} dm² ${b} cm² = ? cm²`,k:'num',a:a*100+b,u:'cm²',sol:T(`${a} dm² = ${a*100} cm²; cộng ${b} cm²: <b>${N(a*100+b)} cm²</b>.`,`${a} dm² = ${a*100} cm²; add ${b} cm²: <b>${N(a*100+b)} cm²</b>.`)}}
+ const a=r.i(2,9),b=r.i(10,90);return {q:`${a} m² ${b} dm² = ? cm²`,k:'num',a:a*10000+b*100,u:'cm²',sol:T(`${a} m² = ${N(a*10000)} cm²; ${b} dm² = ${N(b*100)} cm². Tổng: <b>${N(a*10000+b*100)} cm²</b>.`,`${a} m² = ${N(a*10000)} cm²; ${b} dm² = ${N(b*100)} cm². Total: <b>${N(a*10000+b*100)} cm²</b>.`)}},
+time4:(r,lv,T,N)=>{if(lv<2){const a=r.i(2,9),b=r.i(5,55);return {q:T(`${a} phút ${b} giây = ? giây`,`${a} minutes ${b} seconds = ? seconds`),k:'num',a:a*60+b,u:T('giây','s'),sol:T(`${a} phút = ${a*60} giây; ${a*60} + ${b} = <b>${a*60+b} giây</b>.`,`${a} min = ${a*60} s; ${a*60} + ${b} = <b>${a*60+b} s</b>.`)}}
+ const a=r.i(1,4),b=r.i(5,55),c=r.i(1,3),d=r.i(5,55);const v=(a*60+b)+(c*60+d);return {q:T(`Bạn An đọc sách ${a} giờ ${b} phút vào thứ Bảy và ${c} giờ ${d} phút vào Chủ nhật. Hai ngày An đọc tất cả bao nhiêu phút?`,`An reads for ${a} h ${b} min on Saturday and ${c} h ${d} min on Sunday. How many minutes does An read in total?`),k:'num',a:v,u:T('phút','min'),sol:T(`${a} giờ ${b} phút = ${a*60+b} phút; ${c} giờ ${d} phút = ${c*60+d} phút. Tổng: <b>${v} phút</b>.`,`${a} h ${b} min = ${a*60+b} min; ${c} h ${d} min = ${c*60+d} min. Total: <b>${v} min</b>.`)}},
+century:(r,lv,T,N)=>{const y=r.i(lv>1?101:1001,2099);const c=Math.ceil(y/100);if(lv>1){const ch=[c,c-1,c+1,c+2].map(x=>T('Thế kỉ '+ROM(x),ROM(x)+(x===c?'':'')+' century'));const o=r.sh([0,1,2,3]);return {q:T(`Năm ${y} thuộc thế kỉ nào?`,`Which century is the year ${y} in?`),k:'mc',ch:o.map(i=>ch[i]),ci:o.indexOf(0),sol:T(`Năm ${y}: thế kỉ ${c} (viết số La Mã: <b>${ROM(c)}</b>) vì thế kỉ ${c} gồm các năm từ ${(c-1)*100+1} đến ${c*100}.`,`The year ${y} is in century ${c} (<b>${ROM(c)}</b>), which runs from ${(c-1)*100+1} to ${c*100}.`)}}
+ return {q:T(`Năm ${y} thuộc thế kỉ thứ mấy? (viết bằng số)`,`Which century is the year ${y} in? (write the number)`),k:'num',a:c,sol:T(`Thế kỉ ${c} gồm các năm từ ${(c-1)*100+1} đến ${c*100}. Đáp số: <b>${c}</b> (thế kỉ ${ROM(c)}).`,`Century ${c} runs from ${(c-1)*100+1} to ${c*100}. Answer: <b>${c}</b> (${ROM(c)}).`)}},
+addsub:(r,lv,T,N)=>{const a=r.i(lv>1?1000000:100000,lv>1?9999999:999999),b=r.i(10000,a-1);const add=r.i(0,1)===0;const v=add?a+b:a-b;
+ return {q:`${N(a)} ${add?'+':'−'} ${N(b)} = ?`,k:'num',a:v,sol:T(`Đặt tính rồi tính, các hàng thẳng cột: <b>${N(v)}</b>.`,`Line up the places and calculate: <b>${N(v)}</b>.`)}},
+smart:(r,lv,T,N)=>{const R=lv>1?1000:100;const a=r.i(R/10+1,R-R/10),b=r.i(R/10+1,R-R/10),c=R-a,d=R-b;const v=2*R;
+ return {q:T(`Tính bằng cách thuận tiện: ${a} + ${b} + ${c} + ${d}`,`Calculate in the easiest way: ${a} + ${b} + ${c} + ${d}`),k:'num',a:v,sol:T(`= (${a} + ${c}) + (${b} + ${d}) = ${R} + ${R} = <b>${N(v)}</b>.`,`= (${a} + ${c}) + (${b} + ${d}) = ${R} + ${R} = <b>${N(v)}</b>.`)}},
+sumdiff:(r,lv,T,N)=>{if(lv>1){const ages=r.i(0,1);if(ages){const c=r.i(6,12),d=r.i(24,34),f=c+d,S=c+f;return {q:T(`Tổng số tuổi của bố và con là ${S} tuổi. Bố hơn con ${d} tuổi. Hỏi bố bao nhiêu tuổi?`,`A father and his child are ${S} years old in total. The father is ${d} years older. How old is the father?`),k:'num',a:f,u:T('tuổi','years'),sol:T(`Tuổi bố = (${S} + ${d}) : 2 = <b>${f} tuổi</b>.`,`Father = (${S} + ${d}) ÷ 2 = <b>${f} years</b>.`)}}
+  const S=999,D=r.p([11,13,15,17,19]);const big=(S+D)/2;return {q:T(`Tổng hai số là số lớn nhất có ba chữ số, hiệu hai số là ${D}. Tìm số bé.`,`The sum of two numbers is the greatest three-digit number, and their difference is ${D}. Find the smaller number.`),k:'num',a:big-D,sol:T(`Số lớn nhất có ba chữ số là 999. Số bé = (999 − ${D}) : 2 = <b>${big-D}</b>.`,`The greatest three-digit number is 999. Smaller = (999 − ${D}) ÷ 2 = <b>${big-D}</b>.`)}}
+ const b=r.i(80,400),D=r.i(10,90),S=2*b+D;return {q:T(`Hai lớp thu gom được ${S} kg giấy vụn. Lớp 4A thu nhiều hơn lớp 4B ${D} kg. Hỏi lớp 4A thu được bao nhiêu ki-lô-gam?`,`Two classes collect ${S} kg of waste paper. Class 4A collects ${D} kg more than 4B. How many kilograms does 4A collect?`),k:'num',a:b+D,u:'kg',sol:T(`Lớp 4A (số lớn) = (${S} + ${D}) : 2 = <b>${b+D} kg</b>.`,`Class 4A (larger) = (${S} + ${D}) ÷ 2 = <b>${b+D} kg</b>.`)}},
+rect:(r,lv,T,N)=>{const a=r.i(8,40),b=r.i(3,a-1);if(lv>1){const P=(a+b)*2;return {q:T(`Một mảnh vườn hình chữ nhật có chu vi ${P} m, chiều dài ${a} m. Tính diện tích mảnh vườn.`,`A rectangular garden has a perimeter of ${P} m and a length of ${a} m. Find its area.`),k:'num',a:a*b,u:'m²',fig:svgRect(a,'?','m'),sol:T(`Nửa chu vi: ${P} : 2 = ${P/2} m. Chiều rộng: ${P/2} − ${a} = ${b} m. Diện tích: ${a} × ${b} = <b>${a*b} m²</b>.`,`Half the perimeter: ${P} ÷ 2 = ${P/2} m. Width: ${P/2} − ${a} = ${b} m. Area: ${a} × ${b} = <b>${a*b} m²</b>.`)}}
+ const pa=r.i(0,1);return {q:T(`Tính ${pa?'chu vi':'diện tích'} hình chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm.`,`Find the ${pa?'perimeter':'area'} of a rectangle ${a} cm long and ${b} cm wide.`),k:'num',a:pa?(a+b)*2:a*b,u:pa?'cm':'cm²',fig:svgRect(a,b,'cm'),sol:pa?T(`P = (${a} + ${b}) × 2 = <b>${(a+b)*2} cm</b>.`,`P = (${a} + ${b}) × 2 = <b>${(a+b)*2} cm</b>.`):T(`S = ${a} × ${b} = <b>${a*b} cm²</b>.`,`A = ${a} × ${b} = <b>${a*b} cm²</b>.`)}},
+parperp:(r,lv,T,N)=>{const qs=[['AB','song song','parallel','DC',['DC','AD','BC','AC']],['AD','song song','parallel','BC',['BC','AB','DC','BD']],['AB','vuông góc','perpendicular','AD',['AD','DC','AC','BD']],['DC','vuông góc','perpendicular','BC',['BC','AB','AC','BD']]];const [e,v,en,c,o]=r.p(qs);const s=r.sh(o);
+ return {q:T(`Trong hình chữ nhật ABCD, cạnh ${e} ${v} với cạnh nào?`,`In rectangle ABCD, which side is ${en} to ${e}?`),k:'mc',ch:s,ci:s.indexOf(c),fig:svgRect(0,0,'',1),sol:T(`Trong hình chữ nhật, các cạnh đối diện song song, các cạnh kề nhau vuông góc. Vậy ${e} ${v} với <b>${c}</b>.`,`In a rectangle, opposite sides are parallel and adjacent sides are perpendicular. So ${e} is ${en} to <b>${c}</b>.`)}},
+square:(r,lv,T,N)=>{const a=r.i(3,25);if(lv>1){return {q:T(`Một hình vuông có chu vi ${a*4} cm. Tính diện tích hình vuông đó.`,`A square has a perimeter of ${a*4} cm. Find its area.`),k:'num',a:a*a,u:'cm²',sol:T(`Cạnh: ${a*4} : 4 = ${a} cm. Diện tích: ${a} × ${a} = <b>${a*a} cm²</b>.`,`Side: ${a*4} ÷ 4 = ${a} cm. Area: ${a} × ${a} = <b>${a*a} cm²</b>.`)}}
+ return {q:T(`Tính chu vi hình vuông có cạnh ${a} cm.`,`Find the perimeter of a square with sides of ${a} cm.`),k:'num',a:a*4,u:'cm',sol:`P = ${a} × 4 = <b>${a*4} cm</b>.`}},
+mul:(r,lv,T,N)=>{const a=r.i(lv>1?1000:100,lv>1?9999:999),b=r.i(12,99);return {q:`${N(a)} × ${b} = ?`,k:'num',a:a*b,sol:T(`${N(a)} × ${b} = ${N(a)} × ${Math.floor(b/10)*10} + ${N(a)} × ${b%10} = ${N(a*Math.floor(b/10)*10)} + ${N(a*(b%10))} = <b>${N(a*b)}</b>.`,`${N(a)} × ${b} = ${N(a)} × ${Math.floor(b/10)*10} + ${N(a)} × ${b%10} = ${N(a*Math.floor(b/10)*10)} + ${N(a*(b%10))} = <b>${N(a*b)}</b>.`)}},
+div:(r,lv,T,N)=>{const b=r.i(12,68),q=r.i(lv>1?100:20,lv>1?999:150);if(lv>1){const rem=r.i(1,b-1),a=b*q+rem;return {q:T(`Tìm số dư của phép chia ${N(a)} : ${b}.`,`Find the remainder of ${N(a)} ÷ ${b}.`),k:'num',a:rem,sol:T(`${N(a)} : ${b} = ${q} (dư <b>${rem}</b>). Thử lại: ${q} × ${b} + ${rem} = ${N(a)}.`,`${N(a)} ÷ ${b} = ${q} remainder <b>${rem}</b>. Check: ${q} × ${b} + ${rem} = ${N(a)}.`)}}
+ return {q:`${N(b*q)} : ${b} = ?`.replace(':',T(':','÷')),k:'num',a:q,sol:T(`Thử lại: ${q} × ${b} = ${N(b*q)}. Đáp số: <b>${q}</b>.`,`Check: ${q} × ${b} = ${N(b*q)}. Answer: <b>${q}</b>.`)}},
+avg:(r,lv,T,N)=>{const n=r.i(3,5);const m=r.i(20,90);let xs=Array.from({length:n-1},()=>r.i(m-15,m+15));const last=m*n-xs.reduce((a,b)=>a+b,0);
+ if(lv>1){return {q:T(`Trung bình cộng của ${n} số là ${m}. Biết ${n-1} số đầu là ${xs.join('; ')}. Tìm số còn lại.`,`The average of ${n} numbers is ${m}. The first ${n-1} numbers are ${xs.join(', ')}. Find the last number.`),k:'num',a:last,sol:T(`Tổng ${n} số: ${m} × ${n} = ${m*n}. Tổng ${n-1} số đầu: ${xs.reduce((a,b)=>a+b,0)}. Số còn lại: ${m*n} − ${xs.reduce((a,b)=>a+b,0)} = <b>${last}</b>.`,`Total: ${m} × ${n} = ${m*n}. Sum of the first ${n-1}: ${xs.reduce((a,b)=>a+b,0)}. Last number: <b>${last}</b>.`)}}
+ xs=[...xs,last];return {q:T(`Tìm số trung bình cộng của các số: ${xs.join('; ')}.`,`Find the average of: ${xs.join(', ')}.`),k:'num',a:m,sol:T(`Tổng: ${xs.join(' + ')} = ${m*n}. Trung bình cộng: ${m*n} : ${n} = <b>${m}</b>.`,`Sum: ${xs.join(' + ')} = ${m*n}. Average: ${m*n} ÷ ${n} = <b>${m}</b>.`)}},
+distrib:(r,lv,T,N)=>{const a=r.i(12,99),b=r.i(11,89),c=100-b;if(lv>1){const k=r.i(2,9);const t=a*b*k;return {q:T(`Tính bằng cách thuận tiện: ${a} × ${b+k} − ${a} × ${k}`,`Calculate the easy way: ${a} × ${b+k} − ${a} × ${k}`),k:'num',a:a*b,sol:T(`= ${a} × (${b+k} − ${k}) = ${a} × ${b} = <b>${N(a*b)}</b>.`,`= ${a} × (${b+k} − ${k}) = ${a} × ${b} = <b>${N(a*b)}</b>.`)}}
+ return {q:T(`Tính bằng cách thuận tiện: ${a} × ${b} + ${a} × ${c}`,`Calculate the easy way: ${a} × ${b} + ${a} × ${c}`),k:'num',a:a*100,sol:T(`= ${a} × (${b} + ${c}) = ${a} × 100 = <b>${N(a*100)}</b>.`,`= ${a} × (${b} + ${c}) = ${a} × 100 = <b>${N(a*100)}</b>.`)}},
+bar:(r,lv,T,N)=>{const lab=T('4A|4B|4C|4D','4A|4B|4C|4D').split('|');const val=lab.map(()=>r.i(4,30)*5);const t=lv>1?r.i(1,2):r.i(0,1);const fig=svgBars(lab,val,T('Số quyển sách','Books'));
+ if(t===0){const mi=val.indexOf(Math.max(...val));if(val.filter(v=>v===val[mi]).length>1)return G.bar(r,lv,T,N);return {q:T('Biểu đồ cho biết số sách mỗi lớp quyên góp. Lớp nào quyên góp nhiều nhất?','The chart shows how many books each class donated. Which class donated the most?'),k:'mc',ch:lab,ci:mi,fig,sol:T(`Cột ${lab[mi]} cao nhất (${val[mi]} quyển).`,`Bar ${lab[mi]} is the tallest (${val[mi]} books).`)}}
+ if(t===1){const s=val.reduce((a,b)=>a+b,0);return {q:T('Cả bốn lớp quyên góp được tất cả bao nhiêu quyển sách?','How many books did the four classes donate altogether?'),k:'num',a:s,fig,sol:`${val.join(' + ')} = <b>${s}</b>.`}}
+ const i=r.i(0,3);let j=r.i(0,3);if(j===i)j=(i+1)%4;if(val[i]===val[j])return G.bar(r,lv,T,N);return {q:T(`Lớp ${lab[i]} quyên góp nhiều hơn hay ít hơn lớp ${lab[j]} bao nhiêu quyển? (ghi số quyển chênh lệch)`,`How many more or fewer books did ${lab[i]} donate than ${lab[j]}? (give the difference)`),k:'num',a:Math.abs(val[i]-val[j]),fig,sol:`|${val[i]} − ${val[j]}| = <b>${Math.abs(val[i]-val[j])}</b>.`}},
+chance:(r,lv,T,N)=>{const R=r.i(1,6),B=r.i(0,5);const cols=[[T('đỏ','red'),R],[T('xanh','blue'),B]];const t=r.i(0,2);let col,ans;
+ if(t===0){col=T('vàng','yellow');ans=2}else if(t===1){col=T('đỏ','red');ans=B===0?0:1}else{col=T('đỏ hoặc xanh','red or blue');ans=0}
+ const ch=T('Chắc chắn|Có thể|Không thể','Certain|Possible|Impossible').split('|');
+ return {q:T(`Trong hộp có ${R} bi đỏ${B?` và ${B} bi xanh`:''}. Lấy ngẫu nhiên 1 viên bi. Khả năng lấy được bi ${col} là:`,`A box has ${R} red marble${R>1?'s':''}${B?` and ${B} blue marble${B>1?'s':''}`:''}. One marble is taken at random. Getting a ${col} marble is:`),k:'mc',ch,ci:ans,sol:T(`${['Trong hộp có cả bi đỏ, bi xanh nên lấy được bi đỏ hoặc xanh là chắc chắn.','Có thể lấy được bi đỏ hoặc bi khác màu.','Không thể vì trong hộp không có bi màu đó.'][ans]}`,`${['Every marble is red or blue, so it is certain.','It might or might not happen.','Impossible: there is no marble of that colour.'][ans]}`)}},
+shade:(r,lv,T,N,FR)=>{const d=r.p(lv>1?[8,10,12]:[3,4,5,6,8]),n=r.i(1,d-1);const rows=d%2===0&&d>6?2:1;
+ return {q:T('Phân số chỉ phần đã tô màu là:','Write the fraction of the shape that is shaded:'),k:'frac',a:[n,d],simp:false,fig:svgShade(n,d,rows),sol:T(`Hình chia thành ${d} phần bằng nhau, tô ${n} phần: ${FR(n,d)}${gcd(n,d)>1?` (= ${FR(...simp(n,d))})`:''}.`,`The shape has ${d} equal parts and ${n} are shaded: ${FR(n,d)}${gcd(n,d)>1?` (= ${FR(...simp(n,d))})`:''}.`)}},
+simplify:(r,lv,T,N,FR)=>{let a=r.i(1,9),b=r.i(a+1,12);[a,b]=simp(a,b);const k=r.i(lv>1?6:2,lv>1?15:6);return {q:T(`Rút gọn phân số ${FR(a*k,b*k)} thành phân số tối giản.`,`Simplify ${FR(a*k,b*k)} to its simplest form.`),k:'frac',a:[a,b],simp:true,sol:T(`ƯCLN của ${a*k} và ${b*k} là ${k}. Chia cả tử và mẫu cho ${k}: ${FR(a*k,b*k)} = <b>${FR(a,b)}</b>.`,`The greatest common factor of ${a*k} and ${b*k} is ${k}. Divide both by ${k}: ${FR(a*k,b*k)} = <b>${FR(a,b)}</b>.`)}},
+fcompare:(r,lv,T,N,FR)=>{const b=r.i(2,9),d=lv>1?r.i(2,9):b;const a=r.i(1,b*2),c=r.i(1,d*2);const x=a*d,y=c*b;const ci=x<y?0:x>y?1:2;
+ return {q:T(`So sánh: ${FR(a,b)} ? ${FR(c,d)}`,`Compare: ${FR(a,b)} ? ${FR(c,d)}`),k:'mc',ch:['<','>','='],ci,sol:b===d?T(`Cùng mẫu số, so sánh tử số: ${a} ${['<','>','='][ci]} ${c}.`,`Same denominator, compare numerators: ${a} ${['<','>','='][ci]} ${c}.`):T(`Quy đồng: ${FR(a*d,b*d)} và ${FR(c*b,d*b)}. Vì ${x} ${['<','>','='][ci]} ${y} nên ${FR(a,b)} <b>${['<','>','='][ci]}</b> ${FR(c,d)}.`,`Common denominator: ${FR(a*d,b*d)} and ${FR(c*b,d*b)}. Since ${x} ${['<','>','='][ci]} ${y}, ${FR(a,b)} <b>${['<','>','='][ci]}</b> ${FR(c,d)}.`)}},
+lcd:(r,lv,T,N,FR)=>{const b=r.i(2,12),d=r.i(2,12);if(b===d)return G.lcd(r,lv,T,N,FR);const m=lcm(b,d);return {q:T(`Tìm mẫu số chung nhỏ nhất để quy đồng ${FR(1,b)} và ${FR(1,d)}.`,`Find the least common denominator of ${FR(1,b)} and ${FR(1,d)}.`),k:'num',a:m,sol:T(`Số nhỏ nhất chia hết cho cả ${b} và ${d} là <b>${m}</b>.`,`The smallest number divisible by both ${b} and ${d} is <b>${m}</b>.`)}},
+fadd:(r,lv,T,N,FR)=>{let b=r.i(2,9),d=lv>1?r.i(2,9):b*r.i(1,3);const a=r.i(1,b),c=r.i(1,d);const add=r.i(0,1)===0||a*d<c*b;let n=add?a*d+c*b:a*d-c*b,m=b*d;const [p,q]=simp(n,m);
+ return {q:`${FR(a,b)} ${add?'+':'−'} ${FR(c,d)} = ?`,k:'frac',a:[p,q],simp:true,sol:T(`Quy đồng: ${FR(a*d,m)} ${add?'+':'−'} ${FR(c*b,m)} = ${FR(n,m)}${gcd(n,m)>1?` = <b>${FR(p,q)}</b>`:''}. Kết quả là phân số tối giản <b>${FR(p,q)}</b>.`,`Common denominator: ${FR(a*d,m)} ${add?'+':'−'} ${FR(c*b,m)} = ${FR(n,m)}${gcd(n,m)>1?` = ${FR(p,q)}`:''}. In simplest form: <b>${FR(p,q)}</b>.`)}},
+fword:(r,lv,T,N,FR)=>{const b=r.p([3,4,5,6]),d=r.p([2,3,4,5,6,8]);const a=r.i(1,b-1),c=r.i(1,d-1);if(a*d+c*b>=b*d)return G.fword(r,lv,T,N,FR);const n=a*d+c*b,m=b*d;const rest=lv>1;const [p,q]=rest?simp(m-n,m):simp(n,m);
+ return {q:T(`Ngày đầu đội công nhân sửa được ${FR(a,b)} quãng đường, ngày thứ hai sửa được ${FR(c,d)} quãng đường. ${rest?'Hỏi còn bao nhiêu phần quãng đường chưa sửa?':'Hỏi cả hai ngày sửa được bao nhiêu phần quãng đường?'}`,`A team repairs ${FR(a,b)} of a road on day 1 and ${FR(c,d)} on day 2. ${rest?'What fraction of the road is still not repaired?':'What fraction of the road did they repair in the two days?'}`),k:'frac',a:[p,q],simp:true,sol:T(`Hai ngày: ${FR(a,b)} + ${FR(c,d)} = ${FR(n,m)}.${rest?` Còn lại: 1 − ${FR(n,m)} = ${FR(m-n,m)}.`:''} Đáp số: <b>${FR(p,q)}</b>.`,`Two days: ${FR(a,b)} + ${FR(c,d)} = ${FR(n,m)}.${rest?` Left: 1 − ${FR(n,m)} = ${FR(m-n,m)}.`:''} Answer: <b>${FR(p,q)}</b>.`)}},
+fmul:(r,lv,T,N,FR)=>{const a=r.i(1,9),b=r.i(2,9),c=r.i(1,9),d=r.i(2,9);const mul=r.i(0,1)===0;const n=mul?a*c:a*d,m=mul?b*d:b*c;const [p,q]=simp(n,m);
+ return {q:`${FR(a,b)} ${mul?'×':T(':','÷')} ${FR(c,d)} = ?`,k:'frac',a:[p,q],simp:true,sol:mul?T(`Tử nhân tử, mẫu nhân mẫu: ${FR(a+' × '+c,b+' × '+d)} = ${FR(n,m)} = <b>${FR(p,q)}</b>.`,`Multiply tops and bottoms: ${FR(a+' × '+c,b+' × '+d)} = ${FR(n,m)} = <b>${FR(p,q)}</b>.`):T(`Nhân với phân số đảo ngược: ${FR(a,b)} × ${FR(d,c)} = ${FR(n,m)} = <b>${FR(p,q)}</b>.`,`Multiply by the reciprocal: ${FR(a,b)} × ${FR(d,c)} = ${FR(n,m)} = <b>${FR(p,q)}</b>.`)}},
+fof:(r,lv,T,N,FR)=>{const b=r.i(2,9),a=r.i(1,b-1),m=b*r.i(3,20);const v=m/b*a;return {q:T(`Lớp 4A có ${m} học sinh, trong đó ${FR(a,b)} số học sinh thích môn Toán. Hỏi có bao nhiêu học sinh thích môn Toán?`,`Class 4A has ${m} pupils and ${FR(a,b)} of them like maths. How many pupils like maths?`),k:'num',a:v,u:T('học sinh','pupils'),sol:T(`${FR(a,b)} của ${m} là ${m} × ${FR(a,b)} = ${m} : ${b} × ${a} = <b>${v}</b>.`,`${FR(a,b)} of ${m} = ${m} ÷ ${b} × ${a} = <b>${v}</b>.`)}},
+fword2:(r,lv,T,N,FR)=>{const b=r.i(3,8),a=r.i(1,b-1),d=r.i(3,6),c=r.i(1,d-1);const L=b*d*r.i(2,6);const used1=L/b*a,rem1=L-used1;if(rem1%d)return G.fword2(r,lv,T,N,FR);const used2=rem1/d*c,rem=rem1-used2;
+ return {q:T(`Một tấm vải dài ${L} m. Lần đầu cắt ${FR(a,b)} tấm vải, lần sau cắt ${FR(c,d)} phần còn lại. Tấm vải còn lại bao nhiêu mét?`,`A roll of cloth is ${L} m long. First, ${FR(a,b)} of it is cut off; then ${FR(c,d)} of the remaining part is cut off. How many metres are left?`),k:'num',a:rem,u:'m',sol:T(`Lần đầu cắt: ${L} × ${FR(a,b)} = ${used1} m; còn ${rem1} m. Lần sau cắt: ${rem1} × ${FR(c,d)} = ${used2} m. Còn lại: ${rem1} − ${used2} = <b>${rem} m</b>.`,`First cut: ${L} × ${FR(a,b)} = ${used1} m; ${rem1} m left. Second cut: ${rem1} × ${FR(c,d)} = ${used2} m. Left: <b>${rem} m</b>.`)}},
+/* ---------- LỚP 5 ---------- */
+mixed:(r,lv,T,N,FR)=>{const c=r.i(2,9),b=r.i(1,c-1),a=r.i(1,lv>1?12:5);if(gcd(b,c)>1)return G.mixed(r,lv,T,N,FR);const n=a*c+b;
+ return {q:T(`Chuyển hỗn số <b>${a}</b>${FR(b,c)} thành phân số.`,`Write the mixed number <b>${a}</b>${FR(b,c)} as an improper fraction.`),k:'frac',a:[n,c],simp:true,sol:T(`Tử số: ${a} × ${c} + ${b} = ${n}; giữ mẫu số ${c}: <b>${FR(n,c)}</b>.`,`Numerator: ${a} × ${c} + ${b} = ${n}; keep the denominator ${c}: <b>${FR(n,c)}</b>.`)}},
+sumratio:(r,lv,T,N,FR)=>{let m=r.i(1,6),n=r.i(m+1,9);[m,n]=simp(m,n);const u=r.i(4,30),S=(m+n)*u;const big=r.i(0,1);
+ return {q:T(`Hai thùng có tất cả ${S} lít dầu. Số dầu thùng thứ nhất bằng ${FR(m,n)} số dầu thùng thứ hai. Thùng thứ ${big?'hai':'nhất'} có bao nhiêu lít?`,`Two tanks hold ${S} litres of oil altogether. Tank 1 holds ${FR(m,n)} as much as tank 2. How many litres are in tank ${big?2:1}?`),k:'num',a:(big?n:m)*u,u:T('lít','L'),sol:T(`Tổng số phần: ${m} + ${n} = ${m+n}. Một phần: ${S} : ${m+n} = ${u}. Thùng thứ ${big?'hai':'nhất'}: ${u} × ${big?n:m} = <b>${(big?n:m)*u} lít</b>.`,`Total parts: ${m} + ${n} = ${m+n}. One part: ${S} ÷ ${m+n} = ${u}. Tank ${big?2:1}: ${u} × ${big?n:m} = <b>${(big?n:m)*u} L</b>.`)}},
+diffratio:(r,lv,T,N,FR)=>{let m=r.i(1,6),n=r.i(m+1,9);[m,n]=simp(m,n);const u=r.i(3,25),D=(n-m)*u;
+ return {q:T(`Mẹ hơn con ${D} tuổi. Tuổi con bằng ${FR(m,n)} tuổi mẹ. Tính tuổi mẹ.`,`Mum is ${D} years older than her child. The child’s age is ${FR(m,n)} of Mum’s age. How old is Mum?`),k:'num',a:n*u,u:T('tuổi','years'),sol:T(`Hiệu số phần: ${n} − ${m} = ${n-m}. Một phần: ${D} : ${n-m} = ${u}. Tuổi mẹ: ${u} × ${n} = <b>${n*u} tuổi</b>.`,`Difference in parts: ${n} − ${m} = ${n-m}. One part: ${D} ÷ ${n-m} = ${u}. Mum: ${u} × ${n} = <b>${n*u} years</b>.`)}},
+inverse:(r,lv,T,N)=>{if(lv<2){const a=r.i(3,8),p=r.i(12,60),b=r.i(9,20);return {q:T(`Mua ${a} quyển vở hết ${N(a*p*100)} đồng. Hỏi mua ${b} quyển vở như thế hết bao nhiêu tiền?`,`${a} notebooks cost ${N(a*p*100)} đồng. How much do ${b} such notebooks cost?`),k:'num',a:b*p*100,u:T('đồng','đồng'),sol:T(`Giá 1 quyển: ${N(a*p*100)} : ${a} = ${N(p*100)} đồng. ${b} quyển: ${N(p*100)} × ${b} = <b>${N(b*p*100)} đồng</b>.`,`One notebook: ${N(a*p*100)} ÷ ${a} = ${N(p*100)} đồng. ${b} notebooks: <b>${N(b*p*100)} đồng</b>.`)}}
+ const W=r.p([60,72,84,90,120]);const ds=[];for(let x=2;x<=W;x++)if(W%x===0&&W/x>=4&&W/x<=30)ds.push(x);const p1=r.p(ds);let p2=r.p(ds);if(p2===p1)p2=ds[(ds.indexOf(p1)+1)%ds.length];
+ return {q:T(`${p1} người làm xong một công việc trong ${W/p1} ngày. Muốn làm xong công việc đó trong ${W/p2} ngày thì cần bao nhiêu người? (năng suất như nhau)`,`${p1} workers finish a job in ${W/p1} days. How many workers are needed to finish it in ${W/p2} days? (same rate)`),k:'num',a:p2,u:T('người','workers'),sol:T(`1 người làm xong trong: ${W/p1} × ${p1} = ${W} ngày. Làm trong ${W/p2} ngày cần: ${W} : ${W/p2} = <b>${p2} người</b>.`,`One worker would take ${W/p1} × ${p1} = ${W} days. To finish in ${W/p2} days: ${W} ÷ ${W/p2} = <b>${p2} workers</b>.`)}},
+dfrac:(r,lv,T,N,FR)=>{const k=lv>1?r.i(2,3):r.i(1,2);const den=10**k;const n=r.i(1,lv>1?9999:999);const v=n/den;
+ return {q:T(`Viết phân số thập phân ${FR(n,den)} dưới dạng số thập phân.`,`Write the decimal fraction ${FR(n,den)} as a decimal.`),k:'num',a:v,sol:T(`Mẫu số ${N(den)} có ${k} chữ số 0 nên phần thập phân có ${k} chữ số: <b>${N(v)}</b>.`,`The denominator ${N(den)} has ${k} zero${k>1?'s':''}, so there ${k>1?'are':'is'} ${k} decimal place${k>1?'s':''}: <b>${N(v)}</b>.`)}},
+dcompare:(r,lv,T,N)=>{const w=r.i(0,20);const a=rd(w+r.i(1,99)/100,2),b=rd(w+r.i(1,9)/10,2);const ci=a<b?0:a>b?1:2;
+ return {q:T(`So sánh: ${N(a)} ? ${N(b)}`,`Compare: ${N(a)} ? ${N(b)}`),k:'mc',ch:['<','>','='],ci,sol:T(`Viết cùng số chữ số thập phân: ${N(a,2)} và ${N(b,2)}. Vậy ${N(a)} <b>${['<','>','='][ci]}</b> ${N(b)}.`,`Write both with two decimal places: ${N(a,2)} and ${N(b,2)}. So ${N(a)} <b>${['<','>','='][ci]}</b> ${N(b)}.`)}},
+dround:(r,lv,T,N)=>{const x=rd(r.i(10,9999)/r.p([100,1000]),3);const p=lv>1?r.p([1,2]):r.p([0,1]);const v=rd(Math.round(x*10**p+1e-7)/10**p,p);const nm=T(['số tự nhiên','hàng phần mười','hàng phần trăm'][p],['nearest whole number','nearest tenth','nearest hundredth'][p]);
+ return {q:T(`Làm tròn ${N(x)} đến ${nm}.`,`Round ${N(x)} to the ${nm}.`),k:'num',a:v,sol:T(`Xét chữ số ngay bên phải hàng cần làm tròn: ${(Math.floor(x*10**(p+1)+1e-9))%10} ${(Math.floor(x*10**(p+1)+1e-9))%10>=5?'≥ 5 → làm tròn lên':'< 5 → làm tròn xuống'}: <b>${N(v)}</b>.`,`Look at the next digit: ${(Math.floor(x*10**(p+1)+1e-9))%10} ${(Math.floor(x*10**(p+1)+1e-9))%10>=5?'≥ 5 → round up':'< 5 → round down'}: <b>${N(v)}</b>.`)}},
+dunit:(r,lv,T,N)=>{const t=lv>1?r.i(2,3):r.i(0,1);
+ if(t===0){const a=r.i(1,20),b=r.i(1,99);return {q:T(`${a} m ${b} cm = ? m`,`${a} m ${b} cm = ? m`),k:'num',a:rd(a+b/100,2),u:'m',sol:T(`${b} cm = ${N(b/100)} m nên ${a} m ${b} cm = <b>${N(rd(a+b/100,2))} m</b>.`,`${b} cm = ${N(b/100)} m, so the answer is <b>${N(rd(a+b/100,2))} m</b>.`)}}
+ if(t===1){const a=r.i(1,30),b=r.i(5,995);return {q:T(`${a} kg ${b} g = ? kg`,`${a} kg ${b} g = ? kg`),k:'num',a:rd(a+b/1000,3),u:'kg',sol:T(`1 g = 0,001 kg nên ${b} g = ${N(b/1000)} kg. Kết quả: <b>${N(rd(a+b/1000,3))} kg</b>.`,`1 g = 0.001 kg, so ${b} g = ${N(b/1000)} kg. Answer: <b>${N(rd(a+b/1000,3))} kg</b>.`)}}
+ if(t===2){const a=r.i(1,9),b=r.i(5,95);return {q:T(`${a} tấn ${b} kg = ? tấn`,`${a} tonnes ${b} kg = ? tonnes`),k:'num',a:rd(a+b/1000,3),u:T('tấn','t'),sol:T(`${b} kg = ${N(b/1000)} tấn. Kết quả: <b>${N(rd(a+b/1000,3))} tấn</b>.`,`${b} kg = ${N(b/1000)} t. Answer: <b>${N(rd(a+b/1000,3))} t</b>.`)}}
+ const x=rd(r.i(105,9950)/100,2);return {q:T(`${N(x)} km = ? m`,`${N(x)} km = ? m`),k:'num',a:rd(x*1000,1),u:'m',sol:T(`1 km = 1 000 m nên nhân với 1 000 (dời dấu phẩy sang phải 3 chữ số): <b>${N(rd(x*1000,1))} m</b>.`,`1 km = 1,000 m, so multiply by 1,000 (move the point 3 places right): <b>${N(rd(x*1000,1))} m</b>.`)}},
+area5:(r,lv,T,N)=>{const t=lv>1?r.i(2,3):r.i(0,1);
+ if(t===0){const a=r.i(2,90);return {q:`${a} ha = ? m²`,k:'num',a:a*10000,u:'m²',sol:T(`1 ha = 10 000 m² nên ${a} ha = <b>${N(a*10000)} m²</b>.`,`1 ha = 10,000 m², so ${a} ha = <b>${N(a*10000)} m²</b>.`)}}
+ if(t===1){const a=r.i(2,60);return {q:`${a} km² = ? ha`,k:'num',a:a*100,u:'ha',sol:T(`1 km² = 100 ha nên ${a} km² = <b>${N(a*100)} ha</b>.`,`1 km² = 100 ha, so ${a} km² = <b>${N(a*100)} ha</b>.`)}}
+ if(t===2){const a=r.i(1500,95000);return {q:`${N(a)} m² = ? ha`,k:'num',a:a/10000,u:'ha',sol:T(`Chia cho 10 000: <b>${N(a/10000)} ha</b>.`,`Divide by 10,000: <b>${N(a/10000)} ha</b>.`)}}
+ const L=r.i(2,9)*100,W=r.i(1,5)*100;return {q:T(`Một cánh đồng hình chữ nhật dài ${L} m, rộng ${W} m. Diện tích cánh đồng là bao nhiêu héc-ta?`,`A rectangular field is ${L} m long and ${W} m wide. What is its area in hectares?`),k:'num',a:L*W/10000,u:'ha',sol:T(`S = ${L} × ${W} = ${N(L*W)} m² = <b>${N(L*W/10000)} ha</b>.`,`A = ${L} × ${W} = ${N(L*W)} m² = <b>${N(L*W/10000)} ha</b>.`)}},
+dadd:(r,lv,T,N)=>{const a=rd(r.i(100,99999)/100,2),b=rd(r.i(10,a*100-1)/(lv>1?1000:100),3);const add=r.i(0,1)===0;const v=rd(add?a+b:a-b,3);
+ return {q:`${N(a)} ${add?'+':'−'} ${N(b)} = ?`,k:'num',a:v,sol:T(`Đặt tính cho các dấu phẩy thẳng cột rồi tính: <b>${N(v)}</b>.`,`Line up the decimal points and calculate: <b>${N(v)}</b>.`)}},
+dmul:(r,lv,T,N)=>{const a=rd(r.i(11,999)/10,1),b=lv>1?rd(r.i(11,99)/10,1):r.i(2,9);const v=rd(a*b,2);
+ return {q:`${N(a)} × ${N(b)} = ?`,k:'num',a:v,sol:T(`Nhân như số tự nhiên rồi đếm ${lv>1?2:1} chữ số ở phần thập phân để đặt dấu phẩy: <b>${N(v)}</b>.`,`Multiply as whole numbers, then count ${lv>1?2:1} decimal place${lv>1?'s':''}: <b>${N(v)}</b>.`)}},
+ddiv:(r,lv,T,N)=>{if(lv<2){const b=r.i(2,9),q=rd(r.i(11,999)/10,1);const a=rd(q*b,1);return {q:`${N(a)} ${T(':','÷')} ${b} = ?`,k:'num',a:q,sol:T(`Chia như số tự nhiên, đặt dấu phẩy ở thương khi hạ chữ số phần mười: <b>${N(q)}</b>.`,`Divide as usual; put the point in the quotient when you bring down the tenths: <b>${N(q)}</b>.`)}}
+ const b=rd(r.i(12,95)/10,1),q=r.i(3,60);const a=rd(b*q,1);return {q:`${N(a)} ${T(':','÷')} ${N(b)} = ?`,k:'num',a:q,sol:T(`Chuyển dấu phẩy của cả hai số sang phải 1 chữ số: ${N(rd(a*10,0))} : ${N(rd(b*10,0))} = <b>${q}</b>.`,`Move both points one place right: ${N(rd(a*10,0))} ÷ ${N(rd(b*10,0))} = <b>${q}</b>.`)}},
+d10:(r,lv,T,N)=>{const a=rd(r.i(101,99999)/100,2);const ops=[['× 10',10],['× 100',100],['× 1 000',1000],[T('× 0,1','× 0.1'),0.1],[T('× 0,01','× 0.01'),0.01],[T(': 10','÷ 10'),0.1],[T(': 100','÷ 100'),0.01]];const [o,m]=r.p(lv>1?ops:ops.slice(0,4));const v=rd(a*m,5);
+ return {q:`${N(a)} ${o} = ?`,k:'num',a:v,sol:T(`${m>1?`Chuyển dấu phẩy sang phải ${String(m).length-1} chữ số`:`Chuyển dấu phẩy sang trái ${m===0.1?1:2} chữ số`}: <b>${N(v)}</b>.`,`${m>1?`Move the point ${String(m).length-1} place(s) right`:`Move the point ${m===0.1?1:2} place(s) left`}: <b>${N(v)}</b>.`)}},
+dx:(r,lv,T,N)=>{const b=rd(r.i(12,95)/10,1),x=rd(r.i(11,99)/10,1);const t=r.i(0,1);if(t===0){const c=rd(x*b,2);return {q:T(`Tìm x, biết: x × ${N(b)} = ${N(c)}`,`Find x: x × ${N(b)} = ${N(c)}`),k:'num',a:x,sol:T(`x = ${N(c)} : ${N(b)} = <b>${N(x)}</b>.`,`x = ${N(c)} ÷ ${N(b)} = <b>${N(x)}</b>.`)}}
+ const c=rd(x-b,2);if(c<=0)return G.dx(r,lv,T,N);const k=rd(r.i(2,5),0);const e=rd(c*k,2);return {q:T(`Tìm x, biết: (x − ${N(b)}) × ${k} = ${N(e)}`,`Find x: (x − ${N(b)}) × ${k} = ${N(e)}`),k:'num',a:x,sol:T(`x − ${N(b)} = ${N(e)} : ${k} = ${N(c)}; x = ${N(c)} + ${N(b)} = <b>${N(x)}</b>.`,`x − ${N(b)} = ${N(e)} ÷ ${k} = ${N(c)}; x = ${N(c)} + ${N(b)} = <b>${N(x)}</b>.`)}},
+tri:(r,lv,T,N)=>{const a=r.i(4,30),h=r.i(3,20);if(lv>1){const S=a*h/2;return {q:T(`Một tam giác có diện tích ${N(S)} cm², đáy ${a} cm. Tính chiều cao tương ứng.`,`A triangle has an area of ${N(S)} cm² and a base of ${a} cm. Find the height.`),k:'num',a:h,u:'cm',sol:T(`h = S × 2 : a = ${N(S)} × 2 : ${a} = <b>${h} cm</b>.`,`h = A × 2 ÷ b = ${N(S)} × 2 ÷ ${a} = <b>${h} cm</b>.`)}}
+ return {q:T(`Tính diện tích tam giác có đáy ${a} cm và chiều cao ${h} cm.`,`Find the area of a triangle with base ${a} cm and height ${h} cm.`),k:'num',a:a*h/2,u:'cm²',sol:`S = ${a} × ${h} : 2 = <b>${N(a*h/2)} cm²</b>.`.replace(':',T(':','÷'))}},
+trap:(r,lv,T,N)=>{const a=r.i(6,30),b=r.i(3,a-1),h=r.i(3,20);const S=(a+b)*h/2;if(lv>1){return {q:T(`Một thửa ruộng hình thang có đáy lớn ${a} m, đáy bé ${b} m, chiều cao ${h} m. Trung bình 1 m² thu hoạch được 0,6 kg thóc. Thửa ruộng thu được bao nhiêu ki-lô-gam thóc?`,`A trapezoid-shaped field has bases ${a} m and ${b} m and a height of ${h} m. Each m² gives 0.6 kg of rice. How many kilograms of rice does the field give?`),k:'num',a:rd(S*0.6,2),u:'kg',sol:T(`S = (${a} + ${b}) × ${h} : 2 = ${N(S)} m². Thóc: ${N(S)} × 0,6 = <b>${N(rd(S*0.6,2))} kg</b>.`,`A = (${a} + ${b}) × ${h} ÷ 2 = ${N(S)} m². Rice: ${N(S)} × 0.6 = <b>${N(rd(S*0.6,2))} kg</b>.`)}}
+ return {q:T(`Tính diện tích hình thang có hai đáy ${a} cm, ${b} cm và chiều cao ${h} cm.`,`Find the area of a trapezoid with bases ${a} cm and ${b} cm and height ${h} cm.`),k:'num',a:S,u:'cm²',sol:T(`S = (${a} + ${b}) × ${h} : 2 = <b>${N(S)} cm²</b>.`,`A = (${a} + ${b}) × ${h} ÷ 2 = <b>${N(S)} cm²</b>.`)}},
+circle:(r,lv,T,N)=>{const rr=r.i(2,15);const t=lv>1?r.i(1,2):r.i(0,1);
+ if(t===0)return {q:T(`Tính chu vi hình tròn có bán kính ${rr} cm.`,`Find the circumference of a circle with radius ${rr} cm.`),k:'num',a:rd(rr*2*3.14,2),u:'cm',sol:T(`C = ${rr} × 2 × 3,14 = <b>${N(rd(rr*2*3.14,2))} cm</b>.`,`C = ${rr} × 2 × 3.14 = <b>${N(rd(rr*2*3.14,2))} cm</b>.`)};
+ if(t===1)return {q:T(`Tính diện tích hình tròn có ${lv>1?'đường kính '+rr*2:'bán kính '+rr} cm.`,`Find the area of a circle with ${lv>1?'diameter '+rr*2:'radius '+rr} cm.`),k:'num',a:rd(rr*rr*3.14,2),u:'cm²',sol:T(`${lv>1?`Bán kính: ${rr*2} : 2 = ${rr} cm. `:''}S = ${rr} × ${rr} × 3,14 = <b>${N(rd(rr*rr*3.14,2))} cm²</b>.`,`${lv>1?`Radius: ${rr*2} ÷ 2 = ${rr} cm. `:''}A = ${rr} × ${rr} × 3.14 = <b>${N(rd(rr*rr*3.14,2))} cm²</b>.`)};
+ const C=rd(rr*2*3.14,2);return {q:T(`Một hình tròn có chu vi ${N(C)} cm. Tính bán kính.`,`A circle has a circumference of ${N(C)} cm. Find its radius.`),k:'num',a:rr,u:'cm',sol:T(`d = ${N(C)} : 3,14 = ${rr*2} cm; r = <b>${rr} cm</b>.`,`d = ${N(C)} ÷ 3.14 = ${rr*2} cm; r = <b>${rr} cm</b>.`)}},
+compo:(r,lv,T,N)=>{const a=r.i(2,10)*2;const S=rd(a*a-(a/2)*(a/2)*3.14,2);const fig=`<svg viewBox="0 0 200 200" class="pf" style="max-width:200px" role="img" aria-label="square with circle"><rect x="20" y="20" width="160" height="160" fill="#f59e0b"/><circle cx="100" cy="100" r="80" fill="#fff" stroke="#1e3a8a" stroke-width="3"/><rect x="20" y="20" width="160" height="160" fill="none" stroke="#1e3a8a" stroke-width="3"/><text x="100" y="196" text-anchor="middle" font-size="16" fill="#1e293b">${a} cm</text></svg>`;
+ return {q:T(`Hình vuông cạnh ${a} cm có một hình tròn nằm vừa khít bên trong (như hình). Tính diện tích phần tô màu.`,`A circle fits exactly inside a square with sides of ${a} cm (see picture). Find the shaded area.`),k:'num',a:S,u:'cm²',fig,sol:T(`S hình vuông: ${a} × ${a} = ${a*a} cm². Bán kính hình tròn: ${a} : 2 = ${a/2} cm; S hình tròn: ${a/2} × ${a/2} × 3,14 = ${N(rd((a/2)**2*3.14,2))} cm². Phần tô màu: <b>${N(S)} cm²</b>.`,`Square: ${a} × ${a} = ${a*a} cm². Radius ${a/2} cm; circle: ${a/2} × ${a/2} × 3.14 = ${N(rd((a/2)**2*3.14,2))} cm². Shaded: <b>${N(S)} cm²</b>.`)}},
+pct:(r,lv,T,N)=>{const b=r.p([20,25,40,50,80]),a=r.i(1,b-1);const v=rd(a/b*100,2);if(String(v).length>5)return G.pct(r,lv,T,N);
+ return {q:T(`Lớp 5B có ${b} học sinh, trong đó có ${a} học sinh nữ. Số học sinh nữ chiếm bao nhiêu phần trăm số học sinh cả lớp?`,`Class 5B has ${b} pupils, ${a} of whom are girls. What percentage of the class are girls?`),k:'num',a:v,u:'%',sol:T(`${a} : ${b} × 100 = <b>${N(v)}%</b>.`,`${a} ÷ ${b} × 100 = <b>${N(v)}%</b>.`)}},
+pctof:(r,lv,T,N)=>{const m=r.i(4,40)*50,p=r.p([5,10,12,15,20,25,30,40,45,60,75]);const v=m*p/100;
+ return {q:T(`Tìm ${p}% của ${N(m)}.`,`Find ${p}% of ${N(m)}.`),k:'num',a:v,sol:T(`${N(m)} × ${p} : 100 = <b>${N(v)}</b>.`,`${N(m)} × ${p} ÷ 100 = <b>${N(v)}</b>.`)}},
+pctfind:(r,lv,T,N)=>{const p=r.p([10,20,25,40,50,75]),m=r.i(4,60)*20;const v=m*p/100;
+ return {q:T(`Một trường có ${N(v)} học sinh giỏi, chiếm ${p}% số học sinh toàn trường. Hỏi trường có bao nhiêu học sinh?`,`A school has ${N(v)} top pupils, which is ${p}% of all its pupils. How many pupils are there?`),k:'num',a:m,u:T('học sinh','pupils'),sol:T(`${N(v)} : ${p} × 100 = <b>${N(m)} học sinh</b>.`,`${N(v)} ÷ ${p} × 100 = <b>${N(m)} pupils</b>.`)}},
+scale:(r,lv,T,N)=>{const s=r.p([1000,2000,5000,10000,100000,500000]),d=r.i(2,15);const real=d*s;const km=real>=100000;
+ return {q:T(`Trên bản đồ tỉ lệ 1 : ${N(s)}, quãng đường dài ${d} cm. Quãng đường thật dài bao nhiêu ${km?'ki-lô-mét':'mét'}?`,`On a map with scale 1 : ${N(s)}, a road is ${d} cm long. How long is the real road in ${km?'kilometres':'metres'}?`),k:'num',a:km?real/100000:real/100,u:km?'km':'m',sol:T(`Độ dài thật: ${d} × ${N(s)} = ${N(real)} cm = <b>${N(km?real/100000:real/100)} ${km?'km':'m'}</b>.`,`Real length: ${d} × ${N(s)} = ${N(real)} cm = <b>${N(km?real/100000:real/100)} ${km?'km':'m'}</b>.`)}},
+discount:(r,lv,T,N)=>{const p=r.i(10,99)*10000,x=r.p([10,15,20,25,30,40]);const v=p*(100-x)/100;
+ return {q:T(`Một chiếc cặp giá ${N(p)} đồng, nay được giảm giá ${x}%. Giá mới của chiếc cặp là bao nhiêu?`,`A school bag costs ${N(p)} đồng and now has ${x}% off. What is the new price?`),k:'num',a:v,u:T('đồng','đồng'),sol:T(`Số tiền giảm: ${N(p)} × ${x} : 100 = ${N(p*x/100)} đồng. Giá mới: ${N(p)} − ${N(p*x/100)} = <b>${N(v)} đồng</b>.`,`Discount: ${N(p)} × ${x} ÷ 100 = ${N(p*x/100)} đồng. New price: <b>${N(v)} đồng</b>.`)}},
+vol:(r,lv,T,N)=>{const t=lv>1?r.i(2,3):r.i(0,1);
+ if(t===0){const a=r.i(2,90);return {q:`${a} dm³ = ? cm³`,k:'num',a:a*1000,u:'cm³',sol:T(`1 dm³ = 1 000 cm³ nên ${a} dm³ = <b>${N(a*1000)} cm³</b>.`,`1 dm³ = 1,000 cm³, so ${a} dm³ = <b>${N(a*1000)} cm³</b>.`)}}
+ if(t===1){const a=rd(r.i(11,99)/10,1);return {q:`${N(a)} m³ = ? dm³`,k:'num',a:rd(a*1000,1),u:'dm³',sol:T(`× 1 000: <b>${N(rd(a*1000,1))} dm³</b>.`,`× 1,000: <b>${N(rd(a*1000,1))} dm³</b>.`)}}
+ if(t===2){const a=r.i(1200,9800);return {q:`${N(a)} cm³ = ? dm³`,k:'num',a:a/1000,u:'dm³',sol:T(`: 1 000: <b>${N(a/1000)} dm³</b>.`,`÷ 1,000: <b>${N(a/1000)} dm³</b>.`)}}
+ const a=rd(r.i(11,49)/10,1);return {q:T(`${N(a)} m³ nước bằng bao nhiêu lít?`,`How many litres are ${N(a)} m³ of water?`),k:'num',a:rd(a*1000,1),u:T('lít','L'),sol:T(`${N(a)} m³ = ${N(rd(a*1000,1))} dm³ = <b>${N(rd(a*1000,1))} lít</b>.`,`${N(a)} m³ = ${N(rd(a*1000,1))} dm³ = <b>${N(rd(a*1000,1))} L</b>.`)}},
+box:(r,lv,T,N)=>{const a=r.i(5,20),b=r.i(2,a-1),c=r.i(2,15);const t=r.i(0,lv>1?2:1);const Sxq=(a+b)*2*c,Stp=Sxq+2*a*b,V=a*b*c;const nm=T(['thể tích','diện tích xung quanh','diện tích toàn phần'][t],['volume','lateral surface area','total surface area'][t]);
+ return {q:T(`Hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${c} cm. Tính ${nm}.`,`A rectangular prism is ${a} cm long, ${b} cm wide and ${c} cm high. Find its ${nm}.`),k:'num',a:[V,Sxq,Stp][t],u:t?'cm²':'cm³',sol:[T(`V = ${a} × ${b} × ${c} = <b>${N(V)} cm³</b>.`,`V = ${a} × ${b} × ${c} = <b>${N(V)} cm³</b>.`),`Sxq = (${a} + ${b}) × 2 × ${c} = <b>${N(Sxq)} cm²</b>.`,T(`Sxq = (${a} + ${b}) × 2 × ${c} = ${N(Sxq)} cm²; Stp = ${N(Sxq)} + 2 × ${a} × ${b} = <b>${N(Stp)} cm²</b>.`,`Lateral = (${a} + ${b}) × 2 × ${c} = ${N(Sxq)} cm²; total = ${N(Sxq)} + 2 × ${a} × ${b} = <b>${N(Stp)} cm²</b>.`)][t]}},
+cube:(r,lv,T,N)=>{const a=r.i(2,15);if(lv>1){return {q:T(`Một hình lập phương có diện tích toàn phần ${6*a*a} cm². Tính thể tích hình lập phương đó.`,`A cube has a total surface area of ${6*a*a} cm². Find its volume.`),k:'num',a:a**3,u:'cm³',sol:T(`Diện tích một mặt: ${6*a*a} : 6 = ${a*a} cm², nên cạnh = ${a} cm. V = ${a} × ${a} × ${a} = <b>${N(a**3)} cm³</b>.`,`One face: ${6*a*a} ÷ 6 = ${a*a} cm², so the edge is ${a} cm. V = <b>${N(a**3)} cm³</b>.`)}}
+ const t=r.i(0,1);return {q:T(`Hình lập phương cạnh ${a} cm. Tính ${t?'diện tích toàn phần':'thể tích'}.`,`A cube has edges of ${a} cm. Find its ${t?'total surface area':'volume'}.`),k:'num',a:t?6*a*a:a**3,u:t?'cm²':'cm³',sol:t?`${a} × ${a} × 6 = <b>${N(6*a*a)} cm²</b>.`:`${a} × ${a} × ${a} = <b>${N(a**3)} cm³</b>.`}},
+tank:(r,lv,T,N)=>{const a=r.i(8,30)/10*10,b=r.i(5,a),c=r.i(5,20);const L=a*b*c;if(lv>1){const fill=Math.round(L*r.p([0.25,0.5,0.75]));const h=fill/(a*b);return {q:T(`Một bể nước hình hộp chữ nhật dài ${a} dm, rộng ${b} dm. Đổ vào bể ${N(fill)} lít nước. Hỏi mực nước cao bao nhiêu đề-xi-mét?`,`A rectangular tank is ${a} dm long and ${b} dm wide. ${N(fill)} litres of water are poured in. How high is the water, in decimetres?`),k:'num',a:rd(h,2),u:'dm',sol:T(`${N(fill)} lít = ${N(fill)} dm³. Chiều cao mực nước: ${N(fill)} : (${a} × ${b}) = <b>${N(rd(h,2))} dm</b>.`,`${N(fill)} L = ${N(fill)} dm³. Water height: ${N(fill)} ÷ (${a} × ${b}) = <b>${N(rd(h,2))} dm</b>.`)}}
+ return {q:T(`Một bể cá hình hộp chữ nhật dài ${a} dm, rộng ${b} dm, cao ${c} dm. Bể chứa được nhiều nhất bao nhiêu lít nước?`,`A fish tank is ${a} dm long, ${b} dm wide and ${c} dm high. How many litres of water can it hold at most?`),k:'num',a:L,u:T('lít','L'),sol:T(`V = ${a} × ${b} × ${c} = ${N(L)} dm³ = <b>${N(L)} lít</b>.`,`V = ${a} × ${b} × ${c} = ${N(L)} dm³ = <b>${N(L)} L</b>.`)}},
+tadd:(r,lv,T,N)=>{const a=r.i(1,5),b=r.i(10,55),c=r.i(1,4),d=r.i(10,55);const sub=lv>1;let tot=sub?(a*60+b)-(c*60+d):(a*60+b)+(c*60+d);if(tot<=0)return G.tadd(r,lv,T,N);
+ return {q:T(`${a} giờ ${b} phút ${sub?'−':'+'} ${c} giờ ${d} phút = ? phút`,`${a} h ${b} min ${sub?'−':'+'} ${c} h ${d} min = ? minutes`),k:'num',a:tot,u:T('phút','min'),sol:T(`${a} giờ ${b} phút = ${a*60+b} phút; ${c} giờ ${d} phút = ${c*60+d} phút. Kết quả: <b>${tot} phút</b> (= ${Math.floor(tot/60)} giờ ${tot%60} phút).`,`${a} h ${b} min = ${a*60+b} min; ${c} h ${d} min = ${c*60+d} min. Answer: <b>${tot} min</b> (= ${Math.floor(tot/60)} h ${tot%60} min).`)}},
+svt:(r,lv,T,N)=>{const v=r.i(8,60),t=lv>1?r.p([1.5,2.5,0.75,1.25,3.5]):r.i(2,5);const s=rd(v*t,2);const k=r.i(0,2);const veh=v>25?T('ô tô','car'):T('xe đạp','bike');
+ if(k===0)return {q:T(`Một ${veh} đi với vận tốc ${v} km/giờ trong ${N(t)} giờ. Tính quãng đường đi được.`,`A ${veh} travels at ${v} km/h for ${N(t)} hours. Find the distance.`),k:'num',a:s,u:'km',sol:T(`s = v × t = ${v} × ${N(t)} = <b>${N(s)} km</b>.`,`d = s × t = ${v} × ${N(t)} = <b>${N(s)} km</b>.`)};
+ if(k===1)return {q:T(`Một ${veh} đi quãng đường ${N(s)} km hết ${N(t)} giờ. Tính vận tốc.`,`A ${veh} covers ${N(s)} km in ${N(t)} hours. Find its speed.`),k:'num',a:v,u:T('km/giờ','km/h'),sol:T(`v = s : t = ${N(s)} : ${N(t)} = <b>${v} km/giờ</b>.`,`speed = ${N(s)} ÷ ${N(t)} = <b>${v} km/h</b>.`)};
+ return {q:T(`Một ${veh} đi quãng đường ${N(s)} km với vận tốc ${v} km/giờ. Hỏi đi hết bao nhiêu giờ?`,`A ${veh} travels ${N(s)} km at ${v} km/h. How many hours does it take?`),k:'num',a:t,u:T('giờ','h'),sol:T(`t = s : v = ${N(s)} : ${v} = <b>${N(t)} giờ</b>.`,`time = ${N(s)} ÷ ${v} = <b>${N(t)} h</b>.`)}},
+meet:(r,lv,T,N)=>{const v1=r.i(30,60),v2=r.i(20,50),t=r.p([1,1.5,2,2.5,3]);if(r.i(0,1)===0||lv<2){const s=rd((v1+v2)*t,2);return {q:T(`Hai thành phố cách nhau ${N(s)} km. Một ô tô đi từ thành phố A với vận tốc ${v1} km/giờ, cùng lúc một xe máy đi từ B về A với vận tốc ${v2} km/giờ. Sau bao lâu hai xe gặp nhau? (tính bằng giờ)`,`Two cities are ${N(s)} km apart. A car leaves A at ${v1} km/h while a motorbike leaves B towards A at ${v2} km/h at the same time. After how many hours do they meet?`),k:'num',a:t,u:T('giờ','h'),sol:T(`Sau mỗi giờ hai xe gần nhau thêm: ${v1} + ${v2} = ${v1+v2} km. Thời gian gặp nhau: ${N(s)} : ${v1+v2} = <b>${N(t)} giờ</b>.`,`Each hour they get ${v1} + ${v2} = ${v1+v2} km closer. Meeting time: ${N(s)} ÷ ${v1+v2} = <b>${N(t)} h</b>.`)}}
+ const fa=Math.max(v1,v2)+10,sl=Math.min(v1,v2);const gap=rd((fa-sl)*t,2);return {q:T(`Một xe máy đi trước ô tô ${N(gap)} km. Xe máy đi với vận tốc ${sl} km/giờ, ô tô đuổi theo với vận tốc ${fa} km/giờ. Sau bao lâu ô tô đuổi kịp xe máy? (tính bằng giờ)`,`A motorbike is ${N(gap)} km ahead of a car. The motorbike goes at ${sl} km/h and the car follows at ${fa} km/h. After how many hours does the car catch up?`),k:'num',a:t,u:T('giờ','h'),sol:T(`Mỗi giờ ô tô gần xe máy thêm: ${fa} − ${sl} = ${fa-sl} km. Thời gian đuổi kịp: ${N(gap)} : ${fa-sl} = <b>${N(t)} giờ</b>.`,`Each hour the car gains ${fa} − ${sl} = ${fa-sl} km. Time: ${N(gap)} ÷ ${fa-sl} = <b>${N(t)} h</b>.`)}},
+pie:(r,lv,T,N)=>{const ps=r.p([[40,25,20,15],[50,25,15,10],[35,30,20,15],[45,25,20,10],[30,30,25,15]]);const lab=T('Bóng đá|Cầu lông|Bơi|Cờ vua','Football|Badminton|Swimming|Chess').split('|');const idx=r.sh([0,1,2,3]);const p=idx.map(i=>ps[i]);const tot=r.p([40,60,80,120,200]);const fig=svgPie(lab,p);
+ if(lv<2||r.i(0,1)===0){const i=r.i(0,3);const v=tot*p[i]/100;return {q:T(`Biểu đồ cho biết môn thể thao yêu thích của ${tot} học sinh. Có bao nhiêu học sinh thích ${lab[i].toLowerCase()}?`,`The chart shows the favourite sports of ${tot} pupils. How many pupils like ${lab[i].toLowerCase()}?`),k:'num',a:v,u:T('học sinh','pupils'),fig,sol:T(`${tot} × ${p[i]} : 100 = <b>${N(v)}</b>.`,`${tot} × ${p[i]} ÷ 100 = <b>${N(v)}</b>.`)}}
+ let i=r.i(0,3),j=(i+1+r.i(0,2))%4;const v=tot*Math.abs(p[i]-p[j])/100;return {q:T(`Biểu đồ cho biết môn thể thao yêu thích của ${tot} học sinh. Số học sinh thích ${lab[i].toLowerCase()} và ${lab[j].toLowerCase()} chênh lệch nhau bao nhiêu bạn?`,`The chart shows the favourite sports of ${tot} pupils. What is the difference between the number who like ${lab[i].toLowerCase()} and ${lab[j].toLowerCase()}?`),k:'num',a:v,fig,sol:T(`Chênh lệch ${Math.abs(p[i]-p[j])}% của ${tot}: ${tot} × ${Math.abs(p[i]-p[j])} : 100 = <b>${N(v)}</b>.`,`Difference of ${Math.abs(p[i]-p[j])}% of ${tot}: ${tot} × ${Math.abs(p[i]-p[j])} ÷ 100 = <b>${N(v)}</b>.`)}},
+freq:(r,lv,T,N,FR)=>{const n=r.p([10,20,25,30,40,50]),m=r.i(2,n-2);const coin=r.i(0,1)===0;
+ return {q:coin?T(`Tung một đồng xu ${n} lần thì có ${m} lần xuất hiện mặt ngửa. Viết tỉ số của số lần xuất hiện mặt ngửa và tổng số lần tung.`,`A coin is tossed ${n} times and lands on heads ${m} times. Write the ratio of the number of heads to the total number of tosses.`):T(`Gieo một con xúc xắc ${n} lần, có ${m} lần xuất hiện mặt 6 chấm. Viết tỉ số của số lần xuất hiện mặt 6 chấm và tổng số lần gieo.`,`A die is rolled ${n} times and shows 6 dots ${m} times. Write the ratio of the number of sixes to the total number of rolls.`),k:'frac',a:[m,n],simp:false,sol:T(`Tỉ số là ${FR(m,n)}${gcd(m,n)>1?` = ${FR(...simp(m,n))}`:''}.`,`The ratio is ${FR(m,n)}${gcd(m,n)>1?` = ${FR(...simp(m,n))}`:''}.`)}}
+};
+
+/* Extension-level generators (Mở rộng) */
+const WD_VI=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'],WD_EN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+Object.assign(G,{
+x_seq:(r,lv,T,N)=>{const a=r.i(1,20),d=r.i(2,9),n=r.i(20,120);const v=a+(n-1)*d;
+ return {q:T(`Cho dãy số: ${a}; ${a+d}; ${a+2*d}; ${a+3*d}; … Số thứ ${n} của dãy là số nào?`,`Look at the sequence ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, … What is the ${n}th number?`),k:'num',a:v,sol:T(`Hai số liền nhau hơn kém nhau ${d}. Từ số thứ nhất đến số thứ ${n} có ${n-1} khoảng cách. Số thứ ${n}: ${a} + (${n} − 1) × ${d} = <b>${N(v)}</b>.`,`Each step adds ${d}. From the 1st to the ${n}th number there are ${n-1} steps: ${a} + (${n} − 1) × ${d} = <b>${N(v)}</b>.`)}},
+x_age:(r,lv,T,N)=>{const c=r.i(4,12),d=r.i(22,32),k=r.i(2,8);const S=c+k+c+d+k;
+ return {q:T(`Hiện nay mẹ hơn con ${d} tuổi. Sau ${k} năm nữa, tổng số tuổi của hai mẹ con là ${S} tuổi. Hỏi hiện nay con bao nhiêu tuổi?`,`Mum is ${d} years older than her child. In ${k} years, their ages will add up to ${S}. How old is the child now?`),k:'num',a:c,u:T('tuổi','years'),sol:T(`Hiệu số tuổi không đổi theo thời gian. Sau ${k} năm, tuổi con = (${S} − ${d}) : 2 = ${c+k}. Hiện nay con: ${c+k} − ${k} = <b>${c} tuổi</b>.`,`The age gap never changes. In ${k} years the child is (${S} − ${d}) ÷ 2 = ${c+k}. Now: ${c+k} − ${k} = <b>${c} years</b>.`)}},
+x_rays:(r,lv,T,N)=>{const n=r.i(3,9);const v=n*(n-1)/2;const fig=`<svg viewBox="0 0 260 160" class="pf" style="max-width:260px" role="img" aria-label="rays">${Array.from({length:n},(_,i)=>{const a=(10+i*160/(n-1))*Math.PI/180;return `<line x1="130" y1="150" x2="${(130+120*Math.cos(a)).toFixed(1)}" y2="${(150-120*Math.sin(a)).toFixed(1)}" stroke="#1e3a8a" stroke-width="3"/>`}).join('')}<circle cx="130" cy="150" r="5" fill="#e23b3b"/><text x="138" y="156" font-size="16" fill="#1e293b">O</text></svg>`;
+ return {q:T(`Từ điểm O vẽ ${n} tia như hình. Có tất cả bao nhiêu góc đỉnh O?`,`${n} rays are drawn from point O, as shown. How many angles with vertex O are there?`),k:'num',a:v,fig,sol:T(`Mỗi tia tạo với mỗi tia còn lại một góc: ${n} × ${n-1} góc, nhưng mỗi góc được đếm 2 lần. Số góc: ${n} × ${n-1} : 2 = <b>${v}</b>.`,`Each ray pairs with each of the other ${n-1} rays, and each angle is counted twice: ${n} × ${n-1} ÷ 2 = <b>${v}</b>.`)}},
+x_clock2:(r,lv,T,N)=>{const h=r.i(1,11);let d=Math.abs(30*h+15-180);d=Math.min(d,360-d);
+ return {q:T(`Lúc ${h} giờ 30 phút, kim giờ và kim phút tạo thành góc bao nhiêu độ? (lấy góc bé hơn)`,`At half past ${h}, what is the angle between the hands? (the smaller angle)`),k:'num',a:d,u:'°',sol:T(`Kim phút chỉ số 6 (180°). Kim giờ nằm giữa số ${h} và ${h+1}: ${h} × 30° + 15° = ${30*h+15}°. Góc giữa hai kim: <b>${d}°</b>.`,`The minute hand points at 6 (180°). The hour hand is halfway between ${h} and ${h+1}: ${h} × 30° + 15° = ${30*h+15}°. The angle is <b>${d}°</b>.`)}},
+x_pages:(r,lv,T,N)=>{const n=r.i(120,999);const v=9+180+3*(n-99);
+ return {q:T(`Để đánh số trang một cuốn sách dày ${n} trang (từ trang 1) cần dùng bao nhiêu chữ số?`,`How many digits are needed to number the pages of a ${n}-page book (starting from page 1)?`),k:'num',a:v,sol:T(`Trang 1–9: 9 chữ số. Trang 10–99: 90 × 2 = 180 chữ số. Trang 100–${n}: ${n-99} × 3 = ${3*(n-99)} chữ số. Tổng: 9 + 180 + ${3*(n-99)} = <b>${N(v)}</b>.`,`Pages 1–9: 9 digits. Pages 10–99: 90 × 2 = 180. Pages 100–${n}: ${n-99} × 3 = ${3*(n-99)}. Total: <b>${N(v)}</b>.`)}},
+x_count3:(r,lv,T,N)=>{const ds=r.sh([1,2,3,4,5,6,7,8,9]).slice(0,r.i(3,6)).sort();const k=ds.length;const diff=r.i(0,1)===0;const v=diff?k*(k-1)*(k-2):k**3;
+ return {q:T(`Từ các chữ số ${ds.join(', ')} có thể viết được bao nhiêu số có ba chữ số ${diff?'khác nhau':'(các chữ số có thể lặp lại)'}?`,`Using the digits ${ds.join(', ')}, how many three-digit numbers can you write ${diff?'with all digits different':'(digits may repeat)'}?`),k:'num',a:v,sol:diff?T(`Hàng trăm: ${k} cách; hàng chục: ${k-1} cách; hàng đơn vị: ${k-2} cách. Số các số: ${k} × ${k-1} × ${k-2} = <b>${v}</b>.`,`Hundreds: ${k} choices; tens: ${k-1}; ones: ${k-2}. Total: ${k} × ${k-1} × ${k-2} = <b>${v}</b>.`):T(`Mỗi hàng có ${k} cách chọn: ${k} × ${k} × ${k} = <b>${v}</b>.`,`Each place has ${k} choices: ${k} × ${k} × ${k} = <b>${v}</b>.`)}},
+x_weekday:(r,lv,T,N)=>{const s=r.i(0,6),n=r.i(9,31);const w=(s+n-1)%7;const ch=r.sh([0,1,2,3,4,5,6]).filter(x=>x!==w).slice(0,3).concat([w]);const o=r.sh(ch);
+ return {q:T(`Ngày 1 của một tháng là ${WD_VI[s]}. Hỏi ngày ${n} của tháng đó là thứ mấy?`,`The 1st of a month is a ${WD_EN[s]}. What day of the week is the ${n}th of that month?`),k:'mc',ch:o.map(i=>T(WD_VI[i],WD_EN[i])),ci:o.indexOf(w),sol:T(`Từ ngày 1 đến ngày ${n} cách nhau ${n-1} ngày = ${Math.floor((n-1)/7)} tuần và ${(n-1)%7} ngày. Đếm thêm ${(n-1)%7} ngày từ ${WD_VI[s]}: <b>${WD_VI[w]}</b>.`,`From the 1st to the ${n}th is ${n-1} days = ${Math.floor((n-1)/7)} weeks and ${(n-1)%7} days. Count ${(n-1)%7} days on from ${WD_EN[s]}: <b>${WD_EN[w]}</b>.`)}},
+x_birth:(r,lv,T,N)=>{const y=r.i(1905,1999),k=r.p([100,80,90]);const Y=y+k;const c=Math.ceil(Y/100);
+ return {q:T(`Một người sinh năm ${y}. Năm người đó tròn ${k} tuổi thuộc thế kỉ thứ mấy? (viết bằng số)`,`Someone was born in ${y}. In which century will they turn ${k}? (write the number)`),k:'num',a:c,sol:T(`Năm tròn ${k} tuổi: ${y} + ${k} = ${Y}, thuộc thế kỉ <b>${c}</b> (${ROM(c)}).`,`They turn ${k} in ${y} + ${k} = ${Y}, which is in century <b>${c}</b> (${ROM(c)}).`)}},
+x_gauss:(r,lv,T,N)=>{const a=r.i(1,20),d=r.i(1,5),n=r.i(10,60);const l=a+(n-1)*d;const v=(a+l)*n/2;
+ return {q:T(`Tính tổng: ${a} + ${a+d} + ${a+2*d} + … + ${l}`,`Find the sum: ${a} + ${a+d} + ${a+2*d} + … + ${l}`),k:'num',a:v,sol:T(`Số các số hạng: (${l} − ${a}) : ${d} + 1 = ${n}. Tổng = (số đầu + số cuối) × số số hạng : 2 = (${a} + ${l}) × ${n} : 2 = <b>${N(v)}</b>.`,`Number of terms: (${l} − ${a}) ÷ ${d} + 1 = ${n}. Sum = (first + last) × terms ÷ 2 = (${a} + ${l}) × ${n} ÷ 2 = <b>${N(v)}</b>.`)}},
+x_sumdiff2:(r,lv,T,N)=>{const x=r.i(5,40),y=r.i(4,40);const n1=r.i(x+20,400);const n2=n1+y,S=n1+n2,b=n1+x;
+ return {q:T(`Hai thùng có tất cả ${S} lít nước. Nếu lấy ${x} lít ở thùng thứ nhất đổ sang thùng thứ hai thì thùng thứ hai nhiều hơn thùng thứ nhất ${y} lít. Hỏi lúc đầu thùng thứ nhất có bao nhiêu lít?`,`Two tanks hold ${S} litres in total. If ${x} litres are poured from tank 1 into tank 2, tank 2 will have ${y} litres more than tank 1. How many litres were in tank 1 at first?`),k:'num',a:b,u:T('lít','L'),sol:T(`Sau khi đổ, tổng vẫn là ${S} lít và thùng hai hơn thùng một ${y} lít: thùng một còn (${S} − ${y}) : 2 = ${n1} lít. Lúc đầu thùng một: ${n1} + ${x} = <b>${b} lít</b>.`,`After pouring, the total is still ${S} L and tank 2 has ${y} L more: tank 1 has (${S} − ${y}) ÷ 2 = ${n1} L. At first tank 1 had ${n1} + ${x} = <b>${b} L</b>.`)}},
+x_rectcount:(r,lv,T,N)=>{const n=r.i(3,8),two=r.i(0,1)===1;const one=n*(n+1)/2;const v=two?one*3:one;const W=n*40+20,H=two?100:60;let s='';for(let i=0;i<n;i++)for(let j=0;j<(two?2:1);j++)s+=`<rect x="${10+i*40}" y="${10+j*40}" width="40" height="40" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>`;
+ return {q:T(`Hình dưới đây gồm ${two?'2 hàng, mỗi hàng ':''}${n} ô vuông. Có tất cả bao nhiêu hình chữ nhật (kể cả hình vuông)?`,`The shape below has ${two?'2 rows of ':''}${n} squares${two?' each':''}. How many rectangles (including squares) are there?`),k:'num',a:v,fig:`<svg viewBox="0 0 ${W} ${H}" class="pf" style="max-width:${W+20}px" role="img" aria-label="grid">${s}</svg>`,sol:two?T(`Theo chiều ngang có ${n+1} vạch: chọn 2 vạch được ${n} × ${n+1} : 2 = ${one} cách. Theo chiều dọc có 3 vạch: 3 cách. Số hình chữ nhật: ${one} × 3 = <b>${v}</b>.`,`Horizontally there are ${n+1} lines: ${n} × ${n+1} ÷ 2 = ${one} ways to pick 2. Vertically 3 lines: 3 ways. Total: ${one} × 3 = <b>${v}</b>.`):T(`Có ${n+1} vạch dọc, mỗi cách chọn 2 vạch cho 1 hình: ${n+1} × ${n} : 2 = <b>${v}</b>.`,`There are ${n+1} vertical lines; each pair makes one rectangle: ${n+1} × ${n} ÷ 2 = <b>${v}</b>.`)}},
+x_perim:(r,lv,T,N)=>{const w=r.i(3,15),L=r.i(w+2,30),a=r.i(2,8);const inc=a*w;
+ return {q:T(`Một hình chữ nhật có chiều dài ${L} cm. Nếu tăng chiều dài thêm ${a} cm (giữ nguyên chiều rộng) thì diện tích tăng thêm ${inc} cm². Tính chu vi hình chữ nhật ban đầu.`,`A rectangle is ${L} cm long. If the length is increased by ${a} cm (same width), the area grows by ${inc} cm². Find the original perimeter.`),k:'num',a:(L+w)*2,u:'cm',sol:T(`Phần diện tích tăng thêm là hình chữ nhật dài ${a} cm, rộng bằng chiều rộng: ${inc} : ${a} = ${w} cm. Chu vi ban đầu: (${L} + ${w}) × 2 = <b>${(L+w)*2} cm</b>.`,`The extra area is a ${a} cm strip as wide as the rectangle: width = ${inc} ÷ ${a} = ${w} cm. Original perimeter: (${L} + ${w}) × 2 = <b>${(L+w)*2} cm</b>.`)}},
+x_chick:(r,lv,T,N)=>{const c=r.i(5,30),g=r.i(5,30);const H=c+g,F=2*g+4*c;
+ return {q:T(`Vừa gà vừa chó có ${H} con và ${F} chân. Hỏi có bao nhiêu con chó?`,`There are ${H} chickens and dogs with ${F} legs in total. How many dogs are there?`),k:'num',a:c,u:T('con','dogs'),sol:T(`Giả sử cả ${H} con đều là gà thì có ${H} × 2 = ${2*H} chân, thiếu ${F} − ${2*H} = ${F-2*H} chân. Mỗi con chó nhiều hơn gà 2 chân, nên số chó: ${F-2*H} : 2 = <b>${c} con</b>.`,`If all ${H} were chickens there would be ${2*H} legs, ${F-2*H} too few. Each dog has 2 more legs, so dogs = ${F-2*H} ÷ 2 = <b>${c}</b>.`)}},
+x_trees:(r,lv,T,N)=>{const g=r.p([2,3,4,5,6,8,10]),n=r.i(10,80);const Lg=g*n;const t=r.i(0,2);const v=[n+1,(n+1)*2,n][t];
+ return {q:T([`Người ta trồng cây ở một bên đường dài ${Lg} m, cây nọ cách cây kia ${g} m, hai đầu đường đều có cây. Cần bao nhiêu cây?`,`Người ta trồng cây ở cả hai bên đường dài ${Lg} m, cây nọ cách cây kia ${g} m, các đầu đường đều có cây. Cần bao nhiêu cây?`,`Một hồ nước hình tròn có chu vi ${Lg} m. Trồng cây quanh hồ, cây nọ cách cây kia ${g} m. Cần bao nhiêu cây?`][t],[`Trees are planted along one side of a ${Lg} m road, ${g} m apart, with a tree at each end. How many trees are needed?`,`Trees are planted along both sides of a ${Lg} m road, ${g} m apart, with trees at every end. How many trees are needed?`,`A round lake has a perimeter of ${Lg} m. Trees are planted around it ${g} m apart. How many trees are needed?`][t]),k:'num',a:v,u:T('cây','trees'),sol:T([`Số khoảng cách: ${Lg} : ${g} = ${n}. Hai đầu đều có cây nên số cây = ${n} + 1 = <b>${v}</b>.`,`Một bên: ${Lg} : ${g} + 1 = ${n+1} cây. Hai bên: ${n+1} × 2 = <b>${v}</b>.`,`Đường khép kín nên số cây bằng số khoảng cách: ${Lg} : ${g} = <b>${v}</b>.`][t],[`Gaps: ${Lg} ÷ ${g} = ${n}. Trees at both ends: ${n} + 1 = <b>${v}</b>.`,`One side: ${Lg} ÷ ${g} + 1 = ${n+1}. Both sides: <b>${v}</b>.`,`A closed loop has as many trees as gaps: ${Lg} ÷ ${g} = <b>${v}</b>.`][t])}},
+x_hand:(r,lv,T,N)=>{const n=r.i(4,20);const v=n*(n-1)/2;const t=r.i(0,1);
+ return {q:t?T(`Có ${n} đội bóng thi đấu vòng tròn, mỗi đội gặp mỗi đội khác đúng một trận. Có tất cả bao nhiêu trận đấu?`,`${n} teams play a round robin: each team plays every other team once. How many matches are played?`):T(`Trong buổi gặp mặt có ${n} bạn, mỗi bạn bắt tay mỗi bạn khác đúng một lần. Có tất cả bao nhiêu cái bắt tay?`,`${n} friends meet and each shakes hands with every other friend once. How many handshakes are there?`),k:'num',a:v,sol:T(`Mỗi bạn (đội) gặp ${n-1} người còn lại: ${n} × ${n-1}; mỗi lần được đếm 2 lần nên có ${n} × ${n-1} : 2 = <b>${v}</b>.`,`Each meets the other ${n-1}: ${n} × ${n-1}, but each pair is counted twice: ${n} × ${n-1} ÷ 2 = <b>${v}</b>.`)}},
+x_avg2:(r,lv,T,N)=>{const n=r.i(3,5);const a=r.i(60,85)/10,need=r.i(Math.ceil(a*10)+1,100)/10;const b=rd((a*n+need)/(n+1),4);if(String(b).length>5)return G.x_avg2(r,lv,T,N);
+ return {q:T(`Điểm trung bình ${n} bài kiểm tra của Minh là ${N(a)}. Bài thứ ${n+1} Minh cần được bao nhiêu điểm để điểm trung bình ${n+1} bài là ${N(b)}?`,`Minh’s average over ${n} tests is ${N(a)}. What score does Minh need on test ${n+1} to make the average of ${n+1} tests ${N(b)}?`),k:'num',a:need,u:T('điểm','points'),sol:T(`Tổng điểm ${n+1} bài cần có: ${N(b)} × ${n+1} = ${N(rd(b*(n+1),2))}. Tổng ${n} bài đã có: ${N(a)} × ${n} = ${N(rd(a*n,2))}. Bài cuối: <b>${N(need)}</b>.`,`Needed total: ${N(b)} × ${n+1} = ${N(rd(b*(n+1),2))}. Current total: ${N(a)} × ${n} = ${N(rd(a*n,2))}. Last test: <b>${N(need)}</b>.`)}},
+x_fcomp:(r,lv,T,N,FR)=>{const a=r.i(20,999);let b=r.i(20,999);if(b===a)b++;const ci=a<b?0:1;
+ return {q:T(`So sánh không quy đồng: ${FR(a,a+1)} ? ${FR(b,b+1)}`,`Compare without a common denominator: ${FR(a,a+1)} ? ${FR(b,b+1)}`),k:'mc',ch:['<','>','='],ci,sol:T(`So sánh “phần bù” đến 1: 1 − ${FR(a,a+1)} = ${FR(1,a+1)}, 1 − ${FR(b,b+1)} = ${FR(1,b+1)}. Phần bù nào bé hơn thì phân số đó lớn hơn, nên ${FR(a,a+1)} <b>${['<','>'][ci]}</b> ${FR(b,b+1)}.`,`Compare what is missing to make 1: ${FR(1,a+1)} and ${FR(1,b+1)}. The smaller gap means the larger fraction, so ${FR(a,a+1)} <b>${['<','>'][ci]}</b> ${FR(b,b+1)}.`)}},
+x_tele:(r,lv,T,N,FR)=>{const n=r.i(4,30);
+ return {q:T(`Tính: ${FR(1,'1 × 2')} + ${FR(1,'2 × 3')} + ${FR(1,'3 × 4')} + … + ${FR(1,n+' × '+(n+1))}`,`Calculate: ${FR(1,'1 × 2')} + ${FR(1,'2 × 3')} + ${FR(1,'3 × 4')} + … + ${FR(1,n+' × '+(n+1))}`),k:'frac',a:[n,n+1],simp:true,sol:T(`Mỗi số hạng ${FR(1,'k × (k + 1)')} = ${FR(1,'k')} − ${FR(1,'k + 1')}. Các số ở giữa triệt tiêu nhau: 1 − ${FR(1,n+1)} = <b>${FR(n,n+1)}</b>.`,`Each term ${FR(1,'k × (k + 1)')} = ${FR(1,'k')} − ${FR(1,'k + 1')}. The middle terms cancel: 1 − ${FR(1,n+1)} = <b>${FR(n,n+1)}</b>.`)}},
+x_back:(r,lv,T,N,FR)=>{const b=r.i(3,6),a=r.i(1,b-1),d=r.i(3,5),c=r.i(1,d-1);const unit=b*d*r.i(2,10);const rest1=unit/b*(b-a),rest2=rest1/d*(d-c);if(!Number.isInteger(rest2))return G.x_back(r,lv,T,N,FR);
+ return {q:T(`Một cửa hàng bán ${FR(a,b)} số trứng, sau đó bán tiếp ${FR(c,d)} số trứng còn lại thì còn ${rest2} quả. Hỏi lúc đầu cửa hàng có bao nhiêu quả trứng?`,`A shop sells ${FR(a,b)} of its eggs, then ${FR(c,d)} of the remaining eggs, and has ${rest2} eggs left. How many eggs were there at first?`),k:'num',a:unit,u:T('quả','eggs'),sol:T(`Tính ngược: ${rest2} quả ứng với ${FR(d-c,d)} số trứng còn lại sau lần 1, nên sau lần 1 còn ${rest2} : ${FR(d-c,d)} = ${rest1} quả. ${rest1} quả ứng với ${FR(b-a,b)} số trứng ban đầu: ${rest1} : ${FR(b-a,b)} = <b>${unit} quả</b>.`,`Work backwards: ${rest2} eggs are ${FR(d-c,d)} of what was left after the first sale, so ${rest1} eggs were left. ${rest1} is ${FR(b-a,b)} of the start: ${rest1} ÷ ${FR(b-a,b)} = <b>${unit} eggs</b>.`)}},
+x_ageratio:(r,lv,T,N)=>{const k=r.i(3,5),c2=r.i(6,14),D=c2*(k-1);const c=r.i(1,c2-1);const yrs=c2-c;
+ return {q:T(`Năm nay con ${c} tuổi, mẹ ${c+D} tuổi. Sau bao nhiêu năm nữa thì tuổi mẹ gấp ${k} lần tuổi con?`,`This year the child is ${c} and Mum is ${c+D}. In how many years will Mum be ${k} times as old as the child?`),k:'num',a:yrs,u:T('năm','years'),sol:T(`Mẹ luôn hơn con ${D} tuổi. Khi tuổi mẹ gấp ${k} lần tuổi con, hiệu số phần là ${k} − 1 = ${k-1}, tuổi con lúc đó: ${D} : ${k-1} = ${c2}. Số năm: ${c2} − ${c} = <b>${yrs} năm</b>.`,`Mum is always ${D} years older. When she is ${k} times as old, the gap is ${k-1} parts, so the child is ${D} ÷ ${k-1} = ${c2}. Years: ${c2} − ${c} = <b>${yrs}</b>.`)}},
+x_comma:(r,lv,T,N)=>{const x=rd(r.i(12,999)/(r.i(0,1)?10:100),2);const X=rd(x*9,2);
+ return {q:T(`Nếu dời dấu phẩy của một số thập phân sang phải một chữ số thì được số mới lớn hơn số đó ${N(X)}. Tìm số thập phân đó.`,`Moving the decimal point of a number one place to the right makes it ${N(X)} bigger. Find the number.`),k:'num',a:x,sol:T(`Dời dấu phẩy sang phải 1 chữ số là gấp số đó lên 10 lần, nên số mới hơn số cũ 9 lần số cũ. Số cần tìm: ${N(X)} : 9 = <b>${N(x)}</b>.`,`Moving the point one place right multiplies by 10, so the increase is 9 times the number: ${N(X)} ÷ 9 = <b>${N(x)}</b>.`)}},
+x_scalearea:(r,lv,T,N)=>{if(r.i(0,1)){const k=r.i(2,5);return {q:T(`Một hình chữ nhật, nếu gấp chiều dài và chiều rộng lên ${k} lần thì diện tích gấp lên bao nhiêu lần?`,`If both the length and width of a rectangle are multiplied by ${k}, how many times larger does the area become?`),k:'num',a:k*k,u:T('lần','times'),sol:T(`S mới = (a × ${k}) × (b × ${k}) = a × b × ${k*k}. Diện tích gấp <b>${k*k} lần</b>.`,`New area = (l × ${k}) × (w × ${k}) = l × w × ${k*k}: <b>${k*k} times</b>.`)}}
+ const s=r.p([1000,2000,500]),a=r.i(2,9),b=r.i(2,9);const real=a*s*b*s/10000;return {q:T(`Trên bản đồ tỉ lệ 1 : ${N(s)}, một khu đất hình chữ nhật có kích thước ${a} cm × ${b} cm. Diện tích thật của khu đất là bao nhiêu mét vuông?`,`On a 1 : ${N(s)} map, a rectangular plot measures ${a} cm × ${b} cm. What is its real area in square metres?`),k:'num',a:real,u:'m²',sol:T(`Chiều dài thật: ${a} × ${N(s)} = ${N(a*s)} cm = ${N(a*s/100)} m; chiều rộng thật: ${N(b*s/100)} m. Diện tích: ${N(a*s/100)} × ${N(b*s/100)} = <b>${N(real)} m²</b>.`,`Real length: ${N(a*s/100)} m; real width: ${N(b*s/100)} m. Area: <b>${N(real)} m²</b>.`)}},
+x_s11:(r,lv,T,N)=>{const x=rd(r.i(11,999)/100,2);const S=rd(x*11,2);
+ return {q:T(`Tổng của hai số là ${N(S)}. Nếu dời dấu phẩy của số bé sang phải một chữ số thì được số lớn. Tìm số bé.`,`Two numbers add up to ${N(S)}. Moving the decimal point of the smaller one place right gives the larger. Find the smaller number.`),k:'num',a:x,sol:T(`Số lớn gấp 10 lần số bé. Tổng ứng với 1 + 10 = 11 phần. Số bé: ${N(S)} : 11 = <b>${N(x)}</b>.`,`The larger is 10 times the smaller, so the sum is 11 parts. Smaller: ${N(S)} ÷ 11 = <b>${N(x)}</b>.`)}},
+x_ring:(r,lv,T,N)=>{if(r.i(0,1)){const k=r.i(2,4);return {q:T(`Nếu bán kính hình tròn gấp lên ${k} lần thì diện tích hình tròn gấp lên bao nhiêu lần?`,`If a circle’s radius is multiplied by ${k}, how many times larger does its area become?`),k:'num',a:k*k,u:T('lần','times'),sol:T(`S = r × r × 3,14. Bán kính gấp ${k} lần thì S gấp ${k} × ${k} = <b>${k*k} lần</b>.`,`A = r × r × 3.14. Multiplying r by ${k} multiplies A by ${k} × ${k} = <b>${k*k}</b>.`)}}
+ const R=r.i(5,15),q=r.i(2,R-1);const v=rd((R*R-q*q)*3.14,2);return {q:T(`Một bồn hoa hình tròn bán kính ${R} m, ở giữa là hồ nước hình tròn bán kính ${q} m. Tính diện tích phần trồng hoa (hình vành khăn).`,`A round flower bed has radius ${R} m with a round pond of radius ${q} m in the middle. Find the planted area (the ring).`),k:'num',a:v,u:'m²',sol:T(`(${R} × ${R} − ${q} × ${q}) × 3,14 = ${R*R-q*q} × 3,14 = <b>${N(v)} m²</b>.`,`(${R} × ${R} − ${q} × ${q}) × 3.14 = ${R*R-q*q} × 3.14 = <b>${N(v)} m²</b>.`)}},
+x_pct2:(r,lv,T,N)=>{const x=r.p([10,20,25,30,40,50]);if(r.i(0,1)){const v=rd(x*x/100,2);return {q:T(`Giá một món hàng tăng ${x}%, sau đó lại giảm ${x}%. Hỏi so với giá ban đầu, giá mới giảm đi bao nhiêu phần trăm?`,`A price goes up by ${x}%, then down by ${x}%. Compared with the original, by what percentage has the price fallen?`),k:'num',a:v,u:'%',sol:T(`Coi giá ban đầu là 100%. Sau khi tăng: ${100+x}%. Giảm ${x}% của ${100+x}%: ${N(rd((100+x)*x/100,2))}%. Giá mới: ${N(rd(100+x-(100+x)*x/100,2))}%. Giảm <b>${N(v)}%</b>.`,`Call the original 100%. After the rise: ${100+x}%. ${x}% of that is ${N(rd((100+x)*x/100,2))}%. New price: ${N(rd(100+x-(100+x)*x/100,2))}%, a fall of <b>${N(v)}%</b>.`)}}
+ const P=r.i(2,20)*1000000,i=r.p([5,6,7,8]);const v=P*(100+i)/100;return {q:T(`Gửi tiết kiệm ${N(P)} đồng với lãi suất ${i}% một năm. Sau 1 năm, cả tiền gửi và tiền lãi là bao nhiêu?`,`${N(P)} đồng is saved at ${i}% interest per year. How much money (savings plus interest) is there after 1 year?`),k:'num',a:v,u:T('đồng','đồng'),sol:T(`Tiền lãi: ${N(P)} × ${i} : 100 = ${N(P*i/100)} đồng. Cả gốc và lãi: <b>${N(v)} đồng</b>.`,`Interest: ${N(P)} × ${i} ÷ 100 = ${N(P*i/100)}. Total: <b>${N(v)} đồng</b>.`)}},
+x_paint:(r,lv,T,N)=>{const n=r.i(3,8);const t=r.i(0,3);const v=[8,12*(n-2),6*(n-2)**2,(n-2)**3][t];const nm=T(['3 mặt','2 mặt','1 mặt','không mặt nào'][t],['3 faces','exactly 2 faces','exactly 1 face','no faces'][t]);
+ return {q:T(`Một khối lập phương lớn được sơn tất cả các mặt, rồi cắt thành ${n**3} khối lập phương nhỏ bằng nhau (${n} × ${n} × ${n}). Có bao nhiêu khối nhỏ được sơn ${nm}?`,`A large cube is painted on every face, then cut into ${n**3} equal small cubes (${n} × ${n} × ${n}). How many small cubes have paint on ${nm}?`),k:'num',a:v,sol:T([`Chỉ các khối ở 8 đỉnh có 3 mặt sơn: <b>8</b>.`,`Khối có 2 mặt sơn nằm trên 12 cạnh, trừ 2 đỉnh ở mỗi cạnh: 12 × (${n} − 2) = <b>${v}</b>.`,`Khối có 1 mặt sơn nằm giữa mỗi mặt: 6 × (${n} − 2) × (${n} − 2) = <b>${v}</b>.`,`Khối không sơn nằm bên trong: (${n} − 2) × (${n} − 2) × (${n} − 2) = <b>${v}</b>.`][t],[`Only the 8 corner cubes have 3 painted faces: <b>8</b>.`,`They lie on the 12 edges, excluding the corners: 12 × (${n} − 2) = <b>${v}</b>.`,`They lie in the middle of each face: 6 × (${n} − 2)² = <b>${v}</b>.`,`They are hidden inside: (${n} − 2)³ = <b>${v}</b>.`][t])}},
+x_crate:(r,lv,T,N)=>{const e=r.p([2,3,4,5]);const a=e*r.i(2,8),b=e*r.i(2,6),c=e*r.i(2,5);const v=(a/e)*(b/e)*(c/e);
+ return {q:T(`Một thùng hình hộp chữ nhật có kích thước trong lòng ${a} cm × ${b} cm × ${c} cm. Có thể xếp vừa khít nhiều nhất bao nhiêu hộp hình lập phương cạnh ${e} cm?`,`A box measures ${a} cm × ${b} cm × ${c} cm inside. At most how many cubes with ${e} cm edges fit inside exactly?`),k:'num',a:v,sol:T(`Mỗi chiều xếp được: ${a} : ${e} = ${a/e}; ${b} : ${e} = ${b/e}; ${c} : ${e} = ${c/e}. Số hộp: ${a/e} × ${b/e} × ${c/e} = <b>${v}</b>.`,`Along each side: ${a/e}, ${b/e}, ${c/e}. Cubes: ${a/e} × ${b/e} × ${c/e} = <b>${v}</b>.`)}},
+x_boat:(r,lv,T,N)=>{const v=r.i(12,30),w=r.i(2,5),t=r.p([2,3,4]);const s=(v+w)*t;const up=s/(v-w);if(!Number.isInteger(up*4))return G.x_boat(r,lv,T,N);
+ return {q:T(`Một ca nô đi xuôi dòng hết ${t} giờ trên quãng sông dài ${s} km. Vận tốc dòng nước là ${w} km/giờ. Hỏi ca nô đi ngược dòng quãng sông đó hết bao nhiêu giờ?`,`A boat travels ${s} km downstream in ${t} hours. The current flows at ${w} km/h. How many hours does the return trip upstream take?`),k:'num',a:up,u:T('giờ','h'),sol:T(`Vận tốc xuôi dòng: ${s} : ${t} = ${v+w} km/giờ. Vận tốc ca nô khi nước lặng: ${v+w} − ${w} = ${v}. Ngược dòng: ${v} − ${w} = ${v-w} km/giờ. Thời gian: ${s} : ${v-w} = <b>${N(up)} giờ</b>.`,`Downstream speed: ${s} ÷ ${t} = ${v+w} km/h, so the boat’s own speed is ${v}. Upstream: ${v-w} km/h. Time: ${s} ÷ ${v-w} = <b>${N(up)} h</b>.`)}},
+x_train:(r,lv,T,N)=>{const v=r.p([36,54,72,90]),Lt=r.i(6,30)*10;const ms=v/3.6;const t=Lt/ms;if(!Number.isInteger(t*10))return G.x_train(r,lv,T,N);
+ return {q:T(`Một đoàn tàu dài ${Lt} m chạy với vận tốc ${v} km/giờ. Hỏi tàu chạy qua một cột điện hết bao nhiêu giây?`,`A train ${Lt} m long travels at ${v} km/h. How many seconds does it take to pass a lamp post?`),k:'num',a:rd(t,2),u:T('giây','s'),sol:T(`${v} km/giờ = ${N(ms)} m/giây. Tàu đi được quãng đường bằng chiều dài của nó: ${Lt} : ${N(ms)} = <b>${N(rd(t,2))} giây</b>.`,`${v} km/h = ${N(ms)} m/s. The train must travel its own length: ${Lt} ÷ ${N(ms)} = <b>${N(rd(t,2))} s</b>.`)}},
+x_dice:(r,lv,T,N)=>{const k=r.i(3,11);let c=0,pairs=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b===k){c++;pairs.push(`(${a}, ${b})`)}
+ return {q:T(`Gieo hai con xúc xắc (một xanh, một đỏ). Có bao nhiêu kết quả mà tổng số chấm bằng ${k}?`,`Two dice (one blue, one red) are rolled. How many outcomes give a total of ${k}?`),k:'num',a:c,sol:T(`Liệt kê (xanh, đỏ): ${pairs.join('; ')}. Có <b>${c}</b> kết quả.`,`List (blue, red): ${pairs.join('; ')}. There are <b>${c}</b> outcomes.`)}}
+});
+
+</script>
+<script>
+{
+const app=document.getElementById('app');
+let L='vi';try{L=localStorage.getItem('t45-lang')||'vi'}catch(e){}
+const T=(vi,en)=>L==='en'?en:vi;
+const NB=' ';
+function N(x,dp){if(typeof x!=='number')return x;let s;if(dp!=null)s=x.toFixed(dp);else{s=String(+x.toFixed(6));if(s.includes('e'))s=x.toFixed(0)}
+ let [i,d]=s.split('.');const neg=i.startsWith('-');if(neg)i=i.slice(1);i=i.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':NB);return (neg?'−':'')+i+(d?(L==='en'?'.':',')+d:'')}
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+function rng(seed){let a=seed>>>0;const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+ return {f,i:(x,y)=>x+Math.floor(f()*(y-x+1)),p:arr=>arr[Math.floor(f()*arr.length)],sh:arr=>{const a2=arr.slice();for(let k=a2.length-1;k>0;k--){const j=Math.floor(f()*(k+1));[a2[k],a2[j]]=[a2[j],a2[k]]}return a2}}}
+const newSeed=()=>Math.floor(Math.random()*2**31);
+const byId={};TOPICS.forEach(t=>byId[t.id]=t);
+const genKeys=(t,lv)=>{const f=lv===3?'ext':'gens';return t.review?t.review.flatMap(id=>byId[id][f]||[]):(t[f]||[])};
+const hashS=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const BANK=[[1,10],[2,8],[3,6]];const BANKN=24;
+const BCACHE={};
+function bankList(t){const ck=t.id+L;if(BCACHE[ck])return BCACHE[ck];const seen=new Set(),out=[];
+ for(let idx=0;idx<BANKN;idx++){const lv=idx<10?1:idx<18?2:3;const ks=genKeys(t,lv);const j=lv===1?idx:lv===2?idx-10:idx-18;let p;
+  for(let k=0;k<40;k++){p=make(ks[(j+(k>20?k:0))%ks.length],lv,(hashS(t.id)+idx*7919+j*104729+k*15485863)>>>0);const sg=p.q+(p.fig||'')+JSON.stringify(p.a)+(p.ci??'');if(!seen.has(sg)){seen.add(sg);break}}
+  out.push(p)}
+ return BCACHE[ck]=out}
+const bankItem=(t,idx)=>bankList(t)[idx];
+function make(gk,lv,seed){const r=rng(seed);let p;try{p=G[gk](r,lv,T,N,FR)}catch(e){console.error(gk,e);p={q:'Error',k:'num',a:0,sol:''}}p.gk=gk;p.lv=lv;p.seed=seed;return p}
+function pick(t,lv,seed){const r=rng(seed^0x5bd1e995);if(lv===4)lv=r.i(1,3);const ks=genKeys(t,lv);return make(r.p(ks),lv,seed)}
+/* ---- answer parsing ---- */
+function parseNum(s){s=String(s).trim().replace(/[\s  ]/g,'').replace('−','-');if(!s)return NaN;const hasC=s.includes(','),hasD=s.includes('.');
+ if(hasC&&hasD){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
+ else if(hasC){if(L==='en'&&/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,'');else s=s.replace(',','.')}
+ else if(hasD){if(L==='vi'&&/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'')}
+ return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+function check(p,val){if(p.k==='mc')return val===p.ci;
+ if(p.k==='frac'){const n=parseNum(val[0]),d=parseNum(val[1]);if(!isFinite(n)||!isFinite(d)||d===0)return false;if(Math.abs(n*p.a[1]-d*p.a[0])>1e-9)return false;if(p.simp&&gcd(n,d)!==1)return 'simp';return true}
+ const x=parseNum(val);return isFinite(x)&&Math.abs(x-p.a)<=1e-6*Math.max(1,Math.abs(p.a))}
+const ansText=p=>p.k==='mc'?p.ch[p.ci]:p.k==='frac'?FR(p.a[0],p.a[1]):N(p.a)+(p.u?' '+p.u:'');
+
+/* ---- i18n ---- */
+const I={brand:['Toán 4 & 5','Maths 4 & 5'],home:['Trang chủ','Home'],g4:['Lớp 4','Grade 4'],g5:['Lớp 5','Grade 5'],exam:['Đề thi','Tests'],gloss:['Thuật ngữ Việt – Anh','Maths glossary'],
+ foot:['Bám sát Chương trình GDPT 2018 và sách giáo khoa Toán 4, Toán 5 – bộ Kết nối tri thức với cuộc sống. Bài tập được sinh ngẫu nhiên nên mỗi lần làm là một đề mới. Thuật ngữ tiếng Anh theo cách dùng phổ biến trong sách Toán tiểu học quốc tế.','Follows Viet Nam’s 2018 general education programme and the Toán 4, Toán 5 textbooks (Kết nối tri thức series). Exercises are generated at random, so every attempt is new. English terms follow common usage in international primary maths.'],
+ basic:['Cơ bản','Basic'],adv:['Nâng cao','Advanced'],ext:['Mở rộng','Extension'],bank:['Kho bài tập','Exercise bank'],done:['Đã làm đúng','Solved'],mix:['Trộn','Mixed'],check:['Kiểm tra','Check'],next:['Bài khác','New problem'],showsol:['Xem lời giải','Show solution'],right:['Chính xác!','Correct!'],wrong:['Chưa đúng.','Not quite.'],simp:['Đúng giá trị nhưng chưa tối giản. Hãy rút gọn tiếp!','Right value, but not in simplest form. Simplify further!'],answer:['Đáp án','Answer'],sol:['Lời giải','Solution'],streak:['Đúng liên tiếp','Streak'],practice:['Luyện tập','Practice'],theory:['Lý thuyết','Theory'],formulas:['Công thức cần nhớ','Key formulas'],example:['Ví dụ','Example'],vocab:['Thuật ngữ','Vocabulary'],sheet:['Tạo phiếu 10 bài','Make a 10-question worksheet'],sheetH:['Phiếu bài tập','Worksheet'],showAll:['Hiện đáp án','Show answers'],hideAll:['Ẩn đáp án','Hide answers'],typeAns:['Nhập đáp số','Type your answer'],num:['tử số','numerator'],den:['mẫu số','denominator'],chapter:['Chủ đề','Topic'],review:['Ôn tập','Review']};
+const t=k=>I[k][L==='en'?1:0];
+const tt=o=>o[L==='en'?1:0];
+
+const lvTag=lv=>lv>1?`<span class="tag ${lv===3?'x':''}">${t(lv===3?'ext':'adv')}</span> `:'';
+function nav(){document.getElementById('nav').innerHTML=[['home','home'],['lop-4','g4'],['lop-5','g5'],['kho','bank'],['de-thi','exam'],['thuat-ngu','gloss']].map(([h,k])=>`<a href="#${h}" data-r="${h}">${t(k)}</a>`).join('');
+ document.querySelector('[data-i=brand]').textContent=t('brand');document.querySelector('[data-i=foot]').textContent=t('foot');document.documentElement.lang=L;
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));const h=location.hash.slice(1)||'home';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(h.startsWith('cd-')&&a.dataset.r==='lop-'+h[3])))}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('t45-lang',L)}catch(e){}render(true)}));
+
+/* ---- practice card ---- */
+let stats={ok:0,streak:0};try{stats=JSON.parse(localStorage.getItem('t45-stats'))||stats}catch(e){}
+const saveStats=()=>{try{localStorage.setItem('t45-stats',JSON.stringify(stats))}catch(e){}};
+function ansInput(p,id){if(p.k==='mc')return `<div class="mcs">${p.ch.map((c,i)=>`<button class="mc" data-c="${i}">${String.fromCharCode(65+i)}. ${c}</button>`).join('')}</div>`;
+ if(p.k==='frac')return `<div class="fin"><input id="${id}n" inputmode="numeric" aria-label="${t('num')}" autocomplete="off"><hr><input id="${id}d" inputmode="numeric" aria-label="${t('den')}" autocomplete="off"></div>`;
+ return `<input id="${id}" inputmode="decimal" placeholder="${t('typeAns')}" autocomplete="off">${p.u?`<span class="unit">${p.u}</span>`:''}`}
+function readAns(box,p,id){if(p.k==='mc'){const s=box.querySelector('.mc.sel');return s?+s.dataset.c:null}if(p.k==='frac')return [box.querySelector('#'+id+'n').value,box.querySelector('#'+id+'d').value];return box.querySelector('#'+id).value}
+function bindMc(box){box.querySelectorAll('.mc').forEach(b=>b.addEventListener('click',()=>{if(box.dataset.done)return;box.querySelectorAll('.mc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}))}
+function practice(el,topic,st){
+ st.lv=st.lv||1;st.seed=st.seed||newSeed();
+ const draw=()=>{const p=pick(topic,st.lv,st.seed);st.p=p;const lv=p.lv;
+  el.innerHTML=`<div class="pcard"><div class="ph"><h3>${t('practice')}</h3><div class="seg" role="group">${[[1,'basic'],[2,'adv'],[3,'ext'],[4,'mix']].map(([v,k])=>`<button data-lv="${v}" class="${st.lv===v?'on':''}">${t(k)}</button>`).join('')}</div></div>
+  ${lvTag(lv)}<div class="qtext">${p.q}</div>${p.fig||''}<div class="ans" data-a>${ansInput(p,'pa')}</div>
+  <div class="prow"><button class="btn" data-ck>${t('check')}</button><button class="btn alt" data-nx>${t('next')}</button><button class="btn alt" data-sl>${t('showsol')}</button><span class="streak">${t('streak')}: <b>${stats.streak}</b></span></div><div data-fb></div></div>`;
+  const box=el.querySelector('[data-a]');bindMc(box);
+  el.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{st.lv=+b.dataset.lv;st.seed=newSeed();draw()}));
+  el.querySelector('[data-nx]').addEventListener('click',()=>{st.seed=newSeed();draw();const f=el.querySelector('input,.mc');f&&f.focus()});
+  const fb=el.querySelector('[data-fb]');
+  const show=(ok)=>{fb.innerHTML=`<div class="fb ${ok===true?'ok':'no'}"><b class="h">${ok===true?t('right'):ok==='simp'?t('simp'):ok===null?t('sol'):t('wrong')}</b>${ok!=='simp'?`${t('answer')}: <b>${ansText(p)}</b><br>${p.sol}`:''}</div>`};
+  el.querySelector('[data-ck]').addEventListener('click',()=>{const v=readAns(box,p,'pa');if(v===null||v===''||(Array.isArray(v)&&(v[0]===''||v[1]==='')))return;const ok=check(p,v);
+   if(ok==='simp'){show('simp');return}box.dataset.done=1;if(p.k==='mc'){box.querySelectorAll('.mc').forEach((b,i)=>{if(i===p.ci)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('no')})}
+   if(ok){stats.ok++;stats.streak++}else stats.streak=0;saveStats();el.querySelector('.streak b').textContent=stats.streak;show(ok)});
+  el.querySelector('[data-sl]').addEventListener('click',()=>show(null));
+  el.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')el.querySelector('[data-ck]').click()}));
+ };
+ draw();
+}
+
+/* ---- views ---- */
+const totalGens=Object.keys(G).length;
+let homeSt={},topicSt={};
+function home(){const t4=TOPICS.filter(x=>x.g===4),t5=TOPICS.filter(x=>x.g===5);
+ app.innerHTML=`<section class="band paper"><div class="wrap hero"><div>
+ <h1>${T('Học Toán lớp 4 và lớp 5','Grade 4 and 5 Maths')}</h1>
+ <p class="lead">${T('Lý thuyết ngắn gọn theo sách giáo khoa, bài tập sinh ngẫu nhiên không bao giờ hết, lời giải từng bước và đề thi có chấm điểm. Bấm EN để học bằng tiếng Anh.','Short theory that follows the Vietnamese textbooks, endless random exercises, step-by-step solutions and marked tests. Tap VI to switch to Vietnamese.')}</p>
+ <div class="stats"><div><b>${TOPICS.filter(x=>!x.review).length}</b><span>${T('chủ đề','topics')}</span></div><div><b>${N(TOPICS.length*BANKN)}</b><span>${T('bài trong kho','banked exercises')}</span></div><div><b>${totalGens}</b><span>${T('dạng bài','problem types')}</span></div><div><b>∞</b><span>${T('bài tập mới','new exercises')}</span></div><div><b>2</b><span>${T('ngôn ngữ','languages')}</span></div></div>
+ <div class="gcards"><a class="gc g4" href="#lop-4"><b>${t('g4')}</b><span>${t4.length} ${T('chủ đề · số lớn, góc, phân số','topics · large numbers, angles, fractions')}</span></a><a class="gc g5" href="#lop-5"><b>${t('g5')}</b><span>${t5.length} ${T('chủ đề · số thập phân, %, hình khối, chuyển động','topics · decimals, %, solids, speed')}</span></a></div>
+ <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#kho" style="text-decoration:none;display:inline-flex;align-items:center">${t('bank')} (${N(TOPICS.length*BANKN)} ${T('bài','exercises')})</a><a class="btn blue" href="#de-thi" style="text-decoration:none;display:inline-flex;align-items:center">${T('Làm đề thi có chấm điểm','Take a marked test')}</a></p></div>
+ <div><div class="ph"><h3 style="font-size:22px">${T('Thử ngay một bài','Try a problem now')}</h3><select id="hg" aria-label="topic">${TOPICS.filter(x=>!x.review).map(x=>`<option value="${x.id}">${tt(I['g'+x.g])} · ${tt(x.t)}</option>`).join('')}</select></div><div data-p></div></div></div></section>
+ ${[4,5].map(g=>`<section class="band"><div class="wrap"><h2 class="sec-h">${t('g'+g)}</h2>${tlist(g)}</div></section>`).join('')}`;
+ const sel=app.querySelector('#hg');homeSt.id=homeSt.id||'4-10';sel.value=homeSt.id;
+ const go=()=>{homeSt.id=sel.value;practice(app.querySelector('[data-p]'),byId[homeSt.id],homeSt.st=homeSt.st&&homeSt.st.id===homeSt.id?homeSt.st:{id:homeSt.id})};
+ sel.addEventListener('change',()=>{homeSt.st=null;go()});go();
+}
+const tlist=g=>`<div class="tlist">${TOPICS.filter(x=>x.g===g).map(x=>`<a class="tc ${x.review?'rv':''}" href="#cd-${x.id}"><span class="n">${x.n}</span><span><b>${tt(x.t)}</b><small>${x.review?T('Ôn tập tổng hợp','Mixed review'):(genKeys(x,1).length+genKeys(x,3).length)+' '+T('dạng bài','problem types')} · ${BANKN} ${T('bài trong kho','banked exercises')}</small></span></a>`).join('')}</div>`;
+function grade(g){app.innerHTML=`<section class="band paper"><div class="wrap"><h1 class="ttl">${T('Toán','Maths')} ${t('g'+g).toLowerCase()}</h1><p class="lead">${g===4?T('Theo sách Toán 4 – Kết nối tri thức với cuộc sống: số có nhiều chữ số, góc, đơn vị đo, bốn phép tính, thống kê, phân số.','Following the Toán 4 textbook: large numbers, angles, units, the four operations, statistics and fractions.'):T('Theo sách Toán 5 – Kết nối tri thức với cuộc sống: số thập phân, hình phẳng, tỉ số phần trăm, thể tích, chuyển động đều, thống kê.','Following the Toán 5 textbook: decimals, plane shapes, percentages, volume, speed and statistics.')}</p>${tlist(g)}</div></section>`}
+function topicView(id){const x=byId[id];if(!x){home();return}
+ const list=TOPICS.filter(y=>y.g===x.g),i=list.indexOf(x),pv=list[i-1],nx=list[i+1];
+ let theory;
+ if(x.review){theory=`<p class="lead">${T('Bài ôn tập trộn ngẫu nhiên các dạng bài của những chủ đề sau. Xem lại lý thuyết nếu cần:','This review mixes problem types from the topics below. Revisit the theory if needed:')}</p><div class="tlist" style="grid-template-columns:minmax(0,1fr)">${x.review.map(r=>`<a class="tc" href="#cd-${r}"><span class="n">${byId[r].n}</span><span><b>${tt(byId[r].t)}</b></span></a>`).join('')}</div>`}
+ else theory=`<div class="th">${x.th.map(([h,items])=>`<h2>${tt(h)}</h2><ul>${items.map(it=>`<li>${tt(it)}</li>`).join('')}</ul>`).join('')}
+  ${x.f.length?`<h2>${t('formulas')}</h2>${x.f.map(f=>`<div class="formula">${tt(f)}</div>`).join('')}`:''}
+  <div class="ex"><b>${t('example')}:</b> ${tt(x.ex)}</div>
+  <h2>${t('vocab')}</h2><table class="gloss"><thead><tr><th>Tiếng Việt</th><th>English</th></tr></thead><tbody>${x.gl.map(([v,e])=>`<tr><td>${v}</td><td>${e}</td></tr>`).join('')}</tbody></table></div>`;
+ app.innerHTML=`<section class="band"><div class="wrap"><div class="crumb"><a href="#lop-${x.g}">${t('g'+x.g)}</a> › ${t('chapter')} ${x.n}</div><h1 class="ttl">${t('chapter')} ${x.n}. ${tt(x.t)}</h1><p class="jump"><a class="btn blue" href="#" data-jp style="text-decoration:none;display:inline-flex;align-items:center">${t('practice')} ↓</a></p>
+ <div class="topic"><div>${theory}<div class="sheet"><button class="btn alt" data-sh>${t('sheet')}</button><div data-sheet></div></div></div><div class="stick" data-p></div></div>
+ <section class="bank" id="kho-bt"><div class="bh"><h2>${t('bank')} · ${BANKN} ${T('bài','exercises')}</h2><span class="bp" data-bp></span></div><div class="seg" role="group" data-bt>${[[0,T('Tất cả','All')],[1,t('basic')],[2,t('adv')],[3,t('ext')]].map(([v,l])=>`<button data-bl="${v}" class="${(topicSt[id]&&topicSt[id].bl||0)===v?'on':''}">${l}</button>`).join('')}</div><div data-bank></div></section>
+ <nav style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px">${pv?`<a class="btn alt" style="text-decoration:none" href="#cd-${pv.id}">← ${tt(pv.t)}</a>`:'<span></span>'}${nx?`<a class="btn alt" style="text-decoration:none" href="#cd-${nx.id}">${tt(nx.t)} →</a>`:''}</nav></div></section>`;
+ app.querySelector('[data-jp]').addEventListener('click',e=>{e.preventDefault();app.querySelector('[data-p]').scrollIntoView({behavior:'smooth'})});
+ topicSt[id]=topicSt[id]||{};practice(app.querySelector('[data-p]'),x,topicSt[id]);
+ const shBox=app.querySelector('[data-sheet]');
+ const sheet=(seed)=>{topicSt[id].sheet=seed;const r=rng(seed);const ps=Array.from({length:10},(_,k)=>pick(x,k<4?1:k<7?2:3,r.i(1,2**30)));
+  shBox.innerHTML=`<h2 style="font-size:22px;margin:14px 0 4px">${t('sheetH')}: ${tt(x.t)}</h2><ol>${ps.map(p=>`<li>${lvTag(p.lv)}${p.q}${p.k==='mc'?`<div style="color:var(--mut)">${p.ch.map((c,i)=>String.fromCharCode(65+i)+'. '+c).join(' &nbsp; ')}</div>`:''}${p.fig||''}<div class="sa" hidden style="color:var(--ok);font-weight:700">→ ${ansText(p)}</div></li>`).join('')}</ol><button class="btn alt" data-sa>${t('showAll')}</button>`;
+  shBox.querySelector('[data-sa]').addEventListener('click',e=>{const h=shBox.querySelector('.sa').hidden;shBox.querySelectorAll('.sa').forEach(s=>s.hidden=!h);e.target.textContent=h?t('hideAll'):t('showAll')})};
+ app.querySelector('[data-sh]').addEventListener('click',()=>sheet(newSeed()));
+ bankView(app.querySelector('[data-bank]'),x);
+ app.querySelectorAll('[data-bl]').forEach(b=>b.addEventListener('click',()=>{topicSt[id].bl=+b.dataset.bl;app.querySelectorAll('[data-bl]').forEach(z=>z.classList.toggle('on',z===b));bankView(app.querySelector('[data-bank]'),x)}));
+ if(topicSt[id].sheet)sheet(topicSt[id].sheet);
+}
+/* ---- exams ---- */
+const TERMS={4:[['gk1',['Giữa học kì 1','Mid-term 1'],['4-1','4-2','4-3','4-4']],['ck1',['Cuối học kì 1','End of term 1'],['4-1','4-2','4-3','4-4','4-5','4-6']],['gk2',['Giữa học kì 2','Mid-term 2'],['4-8','4-9','4-10']],['ck2',['Cuối học kì 2 (cuối năm)','End of year'],['4-8','4-9','4-10','4-11','4-12','4-3','4-5']]],
+ 5:[['gk1',['Giữa học kì 1','Mid-term 1'],['5-1','5-2','5-3']],['ck1',['Cuối học kì 1','End of term 1'],['5-1','5-2','5-3','5-4','5-5']],['gk2',['Giữa học kì 2','Mid-term 2'],['5-7','5-8','5-9']],['ck2',['Cuối học kì 2 (cuối năm)','End of year'],['5-7','5-8','5-9','5-10','5-11','5-4','5-5']]]};
+let ex={g:4,term:'gk1',lv:1,seed:null,ans:{},done:false,end:0};let timerId=null;
+function toMc(p,r){if(p.k==='mc')return p;const q={...p,k:'mc'};
+ if(p.k==='frac'){const [n,d]=p.a;const c=[[n,d],[n+1,d],[d,n],[n,d+1],[n*2,d+1],[Math.max(1,n-1),d]].map(([a,b])=>FR(a,b));const u=[...new Set(c)].slice(0,4);const o=r.sh(u);q.ch=o;q.ci=o.indexOf(c[0]);return q}
+ const a=p.a;const I0=Number.isInteger(a);const cand=I0?[a,a+r.i(1,9),a-r.i(1,9),a+10,a-10,a*2,a+r.i(11,30)]:[a,a*10,a/10,a+0.1,a-0.1,a*2].map(v=>+(+v).toFixed(4)).filter(v=>v>0||v===a);const u=[...new Set(cand)].slice(0,4);while(u.length<4)u.push(+(a+u.length*3).toFixed(4));
+ const o=r.sh(u);q.ch=o.map(v=>N(v)+(p.u?' '+p.u:''));q.ci=o.indexOf(a);return q}
+function buildExam(){const term=TERMS[ex.g].find(x=>x[0]===ex.term);const r=rng(ex.seed);const tops=term[2].map(id=>byId[id]);const qs=[];const used=new Set();
+ for(let k=0;k<10;k++){let tp=tops[k%tops.length];let p,tries=0;do{p=pick(tp,ex.lv===3?(k<5?1:2):ex.lv===4?(k<4?1:k<8?2:3):ex.lv,r.i(1,2**30));tries++}while(used.has(p.gk)&&tries<4);used.add(p.gk);if(k<4)p=toMc(p,rng(p.seed+7));qs.push(p)}
+ return qs}
+function exam(){clearInterval(timerId);
+ app.innerHTML=`<section class="band paper"><div class="wrap" style="max-width:920px"><h1 class="ttl">${t('exam')}</h1><p class="lead">${T('Mỗi đề có 10 câu (4 câu trắc nghiệm, 6 câu điền đáp số), mỗi câu 1 điểm, thời gian 40 phút. Bấm “Đề mới” để có đề khác.','Each test has 10 questions (4 multiple choice, 6 short answer), 1 mark each, 40 minutes. Press “New test” for a different one.')}</p>
+ <div class="exam-tools"><select id="eg" aria-label="grade"><option value="4">${t('g4')}</option><option value="5">${t('g5')}</option></select><select id="et" aria-label="term"></select><select id="el" aria-label="level"><option value="1">${t('basic')}</option><option value="3">${T('Cơ bản + nâng cao','Basic + advanced')}</option><option value="2">${t('adv')}</option><option value="4">${T('Cơ bản + nâng cao + mở rộng','Basic + advanced + extension')}</option></select><button class="btn" data-new>${T('Đề mới','New test')}</button></div><div data-x></div></div></section>`;
+ const eg=app.querySelector('#eg'),et=app.querySelector('#et'),el=app.querySelector('#el');
+ const fillT=()=>{et.innerHTML=TERMS[ex.g].map(x=>`<option value="${x[0]}">${tt(x[1])}</option>`).join('');et.value=ex.term};
+ eg.value=ex.g;fillT();el.value=ex.lv;
+ eg.addEventListener('change',()=>{ex.g=+eg.value;ex.term='gk1';fillT();start()});et.addEventListener('change',()=>{ex.term=et.value;start()});el.addEventListener('change',()=>{ex.lv=+el.value;start()});
+ app.querySelector('[data-new]').addEventListener('click',start);
+ if(!ex.seed)start();else drawExam();
+}
+function start(){ex.seed=newSeed();ex.ans={};ex.done=false;ex.end=Date.now()+40*60000;drawExam()}
+function drawExam(){clearInterval(timerId);const qs=buildExam();const box=app.querySelector('[data-x]');const term=TERMS[ex.g].find(x=>x[0]===ex.term);
+ let score=0;const res=qs.map((p,i)=>{const v=ex.ans[i];const ok=v==null?false:check(p,v)===true;if(ok)score++;return ok});
+ box.innerHTML=`<div class="bar"><b style="font-family:'Baloo 2',sans-serif;font-size:20px">${t('g'+ex.g)} · ${tt(term[1])}</b>${ex.done?'':`<span class="timer" data-tm></span><button class="btn blue" data-sub style="margin-left:auto">${T('Nộp bài','Submit')}</button>`}</div>
+ ${ex.done?`<div class="result"><div class="big">${score}/10</div><div><b style="font-size:19px">${score>=9?T('Xuất sắc!','Excellent!'):score>=7?T('Khá tốt!','Well done!'):score>=5?T('Đạt – cố gắng thêm nhé!','Pass – keep practising!'):T('Cần ôn lại các chủ đề này.','Review these topics again.')}</b><br>${T('Xem lời giải từng câu bên dưới.','See the solution to each question below.')}</div><button class="btn" data-new2 style="margin-left:auto">${T('Làm đề mới','Try a new test')}</button></div>`:''}
+ ${qs.map((p,i)=>`<div class="exq" data-q="${i}"><span class="qn">${T('Câu','Question')} ${i+1}.</span> ${lvTag(p.lv)}<div class="qtext" style="font-size:17.5px">${p.q}</div>${p.fig||''}<div class="ans" data-a>${ansInput(p,'e'+i)}</div>${ex.done?`<div class="fb ${res[i]?'ok':'no'}"><b class="h">${res[i]?t('right'):t('wrong')}</b>${t('answer')}: <b>${ansText(p)}</b><br>${p.sol}</div>`:''}</div>`).join('')}
+ ${ex.done?'':`<button class="btn blue" data-sub2>${T('Nộp bài','Submit')}</button>`}`;
+ qs.forEach((p,i)=>{const q=box.querySelector(`[data-q="${i}"] [data-a]`);const v=ex.ans[i];
+  if(p.k==='mc'){bindMc(q);if(v!=null)q.querySelectorAll('.mc')[v]?.classList.add('sel');q.querySelectorAll('.mc').forEach(b=>b.addEventListener('click',()=>{if(!ex.done)ex.ans[i]=+b.dataset.c}));if(ex.done){q.dataset.done=1;q.querySelectorAll('.mc').forEach((b,j)=>{if(j===p.ci)b.classList.add('ok');else if(j===v)b.classList.add('no')})}}
+  else if(p.k==='frac'){const a=q.querySelector('#e'+i+'n'),b=q.querySelector('#e'+i+'d');if(v){a.value=v[0];b.value=v[1]}const s=()=>ex.ans[i]=[a.value,b.value];a.addEventListener('input',s);b.addEventListener('input',s);if(ex.done){a.disabled=b.disabled=true}}
+  else{const a=q.querySelector('#e'+i);if(v!=null)a.value=v;a.addEventListener('input',()=>ex.ans[i]=a.value);if(ex.done)a.disabled=true}});
+ const submit=()=>{ex.done=true;clearInterval(timerId);drawExam();window.scrollTo({top:0})};
+ box.querySelectorAll('[data-sub],[data-sub2]').forEach(b=>b.addEventListener('click',submit));
+ const n2=box.querySelector('[data-new2]');n2&&n2.addEventListener('click',start);
+ if(!ex.done){const tm=box.querySelector('[data-tm]');const tick=()=>{const s=Math.max(0,Math.round((ex.end-Date.now())/1000));tm.textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s<=0)submit()};tick();timerId=setInterval(tick,1000)}
+}
+
+let solved={};try{solved=JSON.parse(localStorage.getItem('t45-solved'))||{}}catch(e){}
+const saveSolved=()=>{try{localStorage.setItem('t45-solved',JSON.stringify(solved))}catch(e){}};
+const solvedIn=t=>{let c=0;for(let i=0;i<BANKN;i++)if(solved[t.id+'#'+i])c++;return c};
+function bankView(el,x){const bl=(topicSt[x.id]&&topicSt[x.id].bl)||0;const bp=document.querySelector('[data-bp]');
+ const upd=()=>{if(bp)bp.innerHTML=`${t('done')}: <b>${solvedIn(x)}/${BANKN}</b>`};upd();
+ const items=[];for(let i=0;i<BANKN;i++){const lv=i<10?1:i<18?2:3;if(!bl||bl===lv)items.push(i)}
+ el.innerHTML=items.map(i=>{const p=bankItem(x,i);return `<div class="bq ${solved[x.id+'#'+i]?'solved':''}" data-i="${i}"><div class="bn"><b>${T('Bài','No.')} ${i+1}</b> ${lvTag(p.lv)||`<span class="tag b">${t('basic')}</span>`}${solved[x.id+'#'+i]?'<span class="ck">✓</span>':''}</div><div class="qtext" style="font-size:17px">${p.q}</div>${p.fig||''}<div class="ans" data-a>${ansInput(p,'b'+i)}</div><div class="prow"><button class="btn" data-ck>${t('check')}</button><button class="btn alt" data-sl>${t('showsol')}</button></div><div data-fb></div></div>`}).join('');
+ el.querySelectorAll('.bq').forEach(q=>{const i=+q.dataset.i;const p=bankItem(x,i);const box=q.querySelector('[data-a]');bindMc(box);const fb=q.querySelector('[data-fb]');
+  const show=ok=>{fb.innerHTML=`<div class="fb ${ok===true?'ok':'no'}"><b class="h">${ok===true?t('right'):ok==='simp'?t('simp'):ok===null?t('sol'):t('wrong')}</b>${ok!=='simp'?`${t('answer')}: <b>${ansText(p)}</b><br>${p.sol}`:''}</div>`};
+  q.querySelector('[data-ck]').addEventListener('click',()=>{const v=readAns(box,p,'b'+i);if(v===null||v===''||(Array.isArray(v)&&(v[0]===''||v[1]==='')))return;const ok=check(p,v);if(ok==='simp'){show('simp');return}
+   if(p.k==='mc'){box.querySelectorAll('.mc').forEach((b,j)=>{b.classList.remove('ok','no');if(ok&&j===p.ci)b.classList.add('ok');else if(!ok&&b.classList.contains('sel'))b.classList.add('no')})}
+   if(ok===true){solved[x.id+'#'+i]=1;saveSolved();q.classList.add('solved');if(!q.querySelector('.ck'))q.querySelector('.bn').insertAdjacentHTML('beforeend','<span class="ck">✓</span>');upd();show(true)}else fb.innerHTML=`<div class="fb no"><b class="h">${t('wrong')}</b>${T('Thử lại hoặc bấm “Xem lời giải”.','Try again or press “Show solution”.')}</div>`});
+  q.querySelector('[data-sl]').addEventListener('click',()=>show(null));
+  q.querySelectorAll('input').forEach(n=>n.addEventListener('keydown',e=>{if(e.key==='Enter')q.querySelector('[data-ck]').click()}))});
+}
+function khoView(){const tops=TOPICS;const total=tops.length*BANKN;const done=tops.reduce((a,x)=>a+solvedIn(x),0);
+ app.innerHTML=`<section class="band paper"><div class="wrap"><h1 class="ttl">${t('bank')}</h1><p class="lead">${T(`${N(total)} bài tập có đánh số và lời giải, chia theo chủ đề và 3 mức: Cơ bản (10 bài), Nâng cao (8 bài), Mở rộng (6 bài) mỗi chủ đề. Bài làm đúng được đánh dấu ✓ và lưu trên máy này.`,`${N(total)} numbered exercises with solutions, organised by topic and 3 levels: Basic (10), Advanced (8) and Extension (6) per topic. Solved exercises are ticked ✓ and saved on this device.`)}</p>
+ <div class="stats"><div><b>${N(total)}</b><span>${T('bài tập','exercises')}</span></div><div><b>${N(done)}</b><span>${t('done')}</span></div><div><b>${Math.round(done/total*100)}%</b><span>${T('hoàn thành','complete')}</span></div></div>
+ ${[4,5].map(g=>`<h2 class="sec-h" style="margin-top:22px">${t('g'+g)} · ${N(tops.filter(x=>x.g===g).length*BANKN)} ${T('bài','exercises')}</h2><div class="tlist">${tops.filter(x=>x.g===g).map(x=>{const d=solvedIn(x);return `<a class="tc ${x.review?'rv':''}" href="#cd-${x.id}"><span class="n">${x.n}</span><span style="flex:1"><b>${tt(x.t)}</b><small>${d}/${BANKN} ${T('bài đã làm đúng','solved')}</small><span class="pg"><i style="width:${d/BANKN*100}%"></i></span></span></a>`}).join('')}</div>`).join('')}</div></section>`;
+}
+function glossary(){const all=[];TOPICS.forEach(x=>(x.gl||[]).forEach(([v,e])=>all.push([v,e,x])));all.sort((a,b)=>(L==='en'?a[1].localeCompare(b[1],'en'):a[0].localeCompare(b[0],'vi')));
+ app.innerHTML=`<section class="band"><div class="wrap" style="max-width:980px"><h1 class="ttl">${t('gloss')}</h1><p class="lead">${T(`${all.length} thuật ngữ toán học lớp 4, 5 bằng tiếng Việt và tiếng Anh. Gõ để tìm (có thể gõ không dấu).`,`${all.length} grade 4–5 maths terms in Vietnamese and English. Type to search.`)}</p>
+ <input type="search" id="gq" placeholder="${T('Ví dụ: phân số, tỉ số, perimeter…','e.g. fraction, ratio, chu vi…')}" style="width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin-bottom:14px" aria-label="search">
+ <div style="overflow-x:auto"><table class="gloss"><thead><tr><th>${L==='en'?'English':'Tiếng Việt'}</th><th>${L==='en'?'Tiếng Việt':'English'}</th><th>${t('chapter')}</th></tr></thead><tbody data-gb></tbody></table></div></div></section>`;
+ const nm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+ const draw=()=>{const q=nm(app.querySelector('#gq').value.trim());app.querySelector('[data-gb]').innerHTML=all.filter(a=>!q||nm(a[0]+' '+a[1]).includes(q)).map(([v,e,x])=>`<tr><td>${L==='en'?e:v}</td><td>${L==='en'?v:e}</td><td><a href="#cd-${x.id}" style="color:var(--mut);font-weight:500">${t('g'+x.g)} · ${x.n}</a></td></tr>`).join('')};
+ app.querySelector('#gq').addEventListener('input',draw);draw();
+}
+function render(keep){nav();const h=location.hash.slice(1)||'home';
+ if(h==='lop-4')grade(4);else if(h==='lop-5')grade(5);else if(h==='de-thi')exam();else if(h==='thuat-ngu')glossary();else if(h==='kho')khoView();else if(h.startsWith('cd-'))topicView(h.slice(3));else home();
+ if(!keep)window.scrollTo(0,0)}
+window.__t={make,check,N,parseNum,toMc,rng,bankItem,byId,setL:x=>{L=x}};
+window.addEventListener('hashchange',()=>{clearInterval(timerId);render()});render();
+}
+</script>
+</body>
+</html>
